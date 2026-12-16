@@ -12,9 +12,9 @@
   --accent: #e0446a;
   --accent-soft: #ff6b8b;
   --soft: #9e4f63;
-  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-bg: rgba(255, 255, 255, 0.89);
   --card-border: rgba(255, 255, 255, 0.95);
-  --pill-bg: rgba(255, 255, 255, 0.75);
+  --pill-bg: rgba(255, 255, 255, 0.78);
   --paper-white: #fff9fa;
   --paper-stroke: #f3b8c8;
   --paper-shadow: 0 6px 16px rgba(90, 26, 43, 0.14);
@@ -31,9 +31,9 @@
     --accent: #ff6b8b;
     --accent-soft: #ff8fa7;
     --soft: #e0a7b8;
-    --card-bg: rgba(46, 14, 25, 0.86);
+    --card-bg: rgba(46, 14, 25, 0.88);
     --card-border: rgba(255, 143, 167, 0.28);
-    --pill-bg: rgba(58, 18, 32, 0.82);
+    --pill-bg: rgba(58, 18, 32, 0.84);
     --paper-white: #fff2f5;
     --paper-stroke: #d97b96;
     --paper-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -51,13 +51,125 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px;
+  padding: 16px;
   overflow: hidden;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+body.god-mode {
+  user-select: text;
+}
 
-/* Фон с бумажными облаками и декором */
+/* Верхняя панель: месяцы 1..12 */
+.tabs-wrap {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 96vw);
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  z-index: 40;
+  background: var(--pill-bg);
+  padding: 5px 7px;
+  border-radius: 22px;
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(8px);
+}
+.tabs-wrap::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--soft);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Кнопка режима бога */
+.god-toggle {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 52px);
+  right: 12px;
+  background: var(--pill-bg);
+  border: 1px solid var(--paper-stroke);
+  color: var(--soft);
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  z-index: 60;
+}
+.god-toggle.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* Панель инструментов Режима Бога */
+.god-panel {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(600px, 96vw);
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  background: rgba(20, 10, 15, 0.9);
+  border: 1px solid rgba(255, 143, 167, 0.45);
+  border-radius: 18px;
+  padding: 8px;
+  z-index: 80;
+  backdrop-filter: blur(10px);
+}
+body.god-mode .god-panel {
+  display: flex;
+}
+.god-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffe3ea;
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.god-btn.save { background: var(--accent); border-color: var(--accent); font-weight: bold; }
+.god-btn.danger { border-color: #ff6b6b; color: #ffb3b3; }
+
+/* Подсветка перетаскиваемых элементов в режиме бога */
+.draggable { touch-action: none; }
+body.god-mode .draggable {
+  cursor: move !important;
+  outline: 1.5px dashed rgba(255, 107, 139, 0.75);
+  outline-offset: 4px;
+}
+body.god-mode [contenteditable="true"] {
+  outline: 1px dashed rgba(255, 227, 234, 0.55);
+  border-radius: 6px;
+  padding: 1px 4px;
+  cursor: text;
+}
+
+/* Бумажный фон */
 .paper-bg {
   position: fixed;
   inset: 0;
@@ -65,12 +177,17 @@ body {
   z-index: 1;
   overflow: hidden;
 }
+body.god-mode .paper-bg,
+body.god-mode .decor-item,
+body.god-mode .angels-container {
+  pointer-events: auto;
+}
 .cloud {
   position: absolute;
   background: var(--paper-white);
   border: 1.5px solid var(--paper-stroke);
   border-radius: 40px;
-  opacity: 0.75;
+  opacity: 0.72;
   filter: drop-shadow(var(--paper-shadow));
   animation: float-cloud 16s ease-in-out infinite alternate;
 }
@@ -82,44 +199,31 @@ body {
   border-bottom: none;
   border-radius: 50%;
 }
-.cloud-1 { width: 136px; height: 42px; top: 10%; left: -24px; animation-duration: 18s; }
-.cloud-1::before { width: 58px; height: 58px; top: -26px; left: 22px; }
-.cloud-1::after { width: 48px; height: 48px; top: -18px; left: 66px; }
-
-.cloud-2 { width: 118px; height: 38px; top: 18%; right: -20px; animation-duration: 14s; }
-.cloud-2::before { width: 48px; height: 48px; top: -22px; left: 18px; }
-.cloud-2::after { width: 42px; height: 42px; top: -14px; left: 54px; }
-
+.cloud-1 { width: 132px; height: 40px; top: 13%; left: -24px; animation-duration: 18s; }
+.cloud-1::before { width: 56px; height: 56px; top: -25px; left: 22px; }
+.cloud-1::after { width: 46px; height: 46px; top: -17px; left: 64px; }
+.cloud-2 { width: 114px; height: 36px; top: 21%; right: -20px; animation-duration: 14s; }
+.cloud-2::before { width: 46px; height: 46px; top: -21px; left: 18px; }
+.cloud-2::after { width: 40px; height: 40px; top: -13px; left: 52px; }
 @keyframes float-cloud {
   0% { transform: translateX(0) translateY(0); }
   100% { transform: translateX(14px) translateY(-8px); }
 }
 
-/* Бумажный любовный декор: конверты и стрела */
 .decor-item {
-  position: absolute;
+  position: fixed;
   pointer-events: none;
   z-index: 2;
   filter: drop-shadow(var(--paper-shadow));
 }
-.env-left {
-  top: 25%;
-  left: 4%;
-  width: 66px;
-  animation: sway-left 6s ease-in-out infinite;
-}
-.env-right {
-  top: 32%;
-  right: 4%;
-  width: 62px;
-  animation: sway-right 7s ease-in-out infinite;
-}
+.env-left { top: 28%; left: 3%; width: 58px; animation: sway-left 6s ease-in-out infinite; }
+.env-right { top: 34%; right: 3%; width: 56px; animation: sway-right 7s ease-in-out infinite; }
 .arrow-decor {
-  top: 13%;
+  top: 15%;
   left: 50%;
-  width: 120px;
-  transform: translateX(-50%) rotate(-8deg);
-  opacity: 0.65;
+  width: 132px;
+  transform: translateX(-50%) rotate(-6deg);
+  opacity: 0.72;
   animation: arrow-pulse 4s ease-in-out infinite;
 }
 @keyframes sway-left {
@@ -131,11 +235,10 @@ body {
   50% { transform: rotate(4deg) translateY(-9px); }
 }
 @keyframes arrow-pulse {
-  0%, 100% { transform: translateX(-50%) rotate(-8deg) scale(1); }
-  50% { transform: translateX(-50%) rotate(-5deg) scale(1.04); }
+  0%, 100% { transform: translateX(-50%) rotate(-6deg) scale(1); }
+  50% { transform: translateX(-50%) rotate(-3deg) scale(1.04); }
 }
 
-/* Парящие сердечки */
 .floating-hearts {
   position: fixed;
   inset: 0;
@@ -158,11 +261,11 @@ body {
 /* Парень и девушка ангелочки (поцелуй) */
 .angels-container {
   position: fixed;
-  bottom: 15%;
+  bottom: 13%;
   left: 50%;
   transform: translateX(-50%);
   width: min(340px, 92vw);
-  height: 124px;
+  height: 118px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -170,23 +273,14 @@ body {
   pointer-events: none;
   z-index: 3;
 }
-
 .angel {
   position: relative;
-  width: 92px;
-  height: 112px;
+  width: 88px;
+  height: 108px;
   filter: drop-shadow(var(--paper-shadow));
 }
-
-.angel-boy {
-  animation: boy-kiss 5s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-.angel-girl {
-  animation: girl-kiss 5s ease-in-out infinite;
-  transform-origin: bottom center;
-}
-
+.angel-boy { animation: boy-kiss 5s ease-in-out infinite; transform-origin: bottom center; }
+.angel-girl { animation: girl-kiss 5s ease-in-out infinite; transform-origin: bottom center; }
 @keyframes boy-kiss {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   42% { transform: translateY(-8px) rotate(5deg); }
@@ -199,19 +293,13 @@ body {
   50% { transform: translateY(-10px) rotate(-18deg) translateX(-26px); }
   58% { transform: translateY(-8px) rotate(-5deg); }
 }
-
-.angel-svg {
-  width: 92px;
-  height: 112px;
-  overflow: visible;
-}
-
+.angel-svg { width: 88px; height: 108px; overflow: visible; }
 .kiss-heart {
   position: absolute;
   left: 50%;
-  bottom: 78px;
+  bottom: 75px;
   transform: translateX(-50%) scale(0);
-  font-size: 26px;
+  font-size: 25px;
   color: var(--accent);
   text-shadow: 0 2px 10px rgba(224, 68, 106, 0.45);
   animation: kiss-heart-anim 5s ease-in-out infinite;
@@ -231,38 +319,34 @@ body {
   justify-content: center;
   width: 100%;
   max-width: 520px;
+  margin-top: 24px;
 }
 
 .count {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 16px);
-  left: 50%;
-  transform: translateX(-50%);
   font-size: 13px;
   color: var(--soft);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   font-weight: bold;
-  z-index: 20;
+  margin-bottom: 4px;
 }
 
 .heart {
-  font-size: 46px;
+  font-size: 40px;
   color: var(--accent);
   animation: beat 1.6s infinite;
   filter: drop-shadow(0 3px 8px rgba(224, 68, 106, 0.3));
-  margin-bottom: 8px;
-  cursor: pointer;
+  margin-bottom: 6px;
 }
 @keyframes beat {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.15); }
 }
 
-/* Бумажная карточка */
+/* Карточка */
 .card {
   position: relative;
-  margin: 10px 0 18px;
-  padding: 28px 22px 24px;
+  margin: 8px 0 14px;
+  padding: 26px 20px 22px;
   background: var(--card-bg);
   border: 2px solid var(--card-border);
   border-radius: 26px;
@@ -275,17 +359,18 @@ body {
   justify-content: center;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  transition: transform 0.35s ease, opacity 0.35s ease;
+  animation: card-rise 0.42s cubic-bezier(0.18, 0.89, 0.32, 1.18);
 }
-
-.card.closed {
-  display: none;
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
+.card.closed { display: none; }
 
 .close-card-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 11px;
+  right: 11px;
   width: 30px;
   height: 30px;
   border-radius: 50%;
@@ -293,18 +378,12 @@ body {
   border: 1px solid var(--paper-stroke);
   color: var(--soft);
   font-size: 15px;
-  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 5;
 }
-.close-card-btn:hover {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
+.close-card-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
 .reopen-btn {
   background: var(--card-bg);
@@ -312,70 +391,97 @@ body {
   color: var(--accent);
   padding: 10px 22px;
   border-radius: 20px;
-  font-size: 15px;
+  font-size: 14px;
   font-family: inherit;
   font-weight: bold;
   cursor: pointer;
   box-shadow: var(--paper-shadow);
-  margin: 14px 0 24px;
-  z-index: 15;
-}
-.reopen-btn:hover {
-  background: var(--accent);
-  color: #fff;
+  margin: 12px 0 20px;
 }
 
 .s {
-  font-size: clamp(17px, 4.6vw, 24px);
+  font-size: clamp(16px, 4.4vw, 22px);
   color: var(--soft);
   font-style: italic;
   margin-bottom: 6px;
 }
 .w {
-  font-size: clamp(28px, 8.2vw, 52px);
+  font-size: clamp(24px, 7vw, 44px);
   color: var(--accent);
   font-weight: bold;
-  line-height: 1.15;
+  line-height: 1.18;
   word-break: break-word;
-  animation: pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-
-.page-0 .s {
-  font-size: clamp(20px, 5.5vw, 30px);
-  color: var(--accent);
-  font-weight: bold;
-  font-style: normal;
-}
-.page-0 .w {
-  font-size: clamp(36px, 10.5vw, 64px);
-  margin: 6px 0;
-}
-.intro-text {
-  font-size: clamp(14px, 3.8vw, 17px);
-  color: var(--soft);
-  line-height: 1.4;
-  margin-top: 10px;
-  font-style: italic;
-}
-
-.end .w {
-  font-size: clamp(20px, 5.4vw, 32px);
-  line-height: 1.3;
-  padding-right: 14px;
-  padding-left: 14px;
-}
-.end-sub {
-  font-size: clamp(14px, 3.9vw, 19px);
-  color: var(--soft);
+.sub-note {
+  font-size: clamp(14px, 3.8vw, 18px);
+  color: var(--ink);
   margin-top: 12px;
   line-height: 1.4;
-  animation: pop 0.65s ease 0.15s both;
+  padding: 0 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.chip {
+  background: var(--pill-bg);
+  border: 1px solid var(--paper-stroke);
+  color: var(--accent);
+  padding: 4px 11px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
-@keyframes pop {
-  from { opacity: 0; transform: translateY(14px) scale(0.96); }
-  to { opacity: 1; transform: none; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
 }
+.photo-slot {
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  border: 1.5px dashed var(--paper-stroke);
+  background: var(--pill-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  font-size: 12px;
+  color: var(--soft);
+  overflow: hidden;
+  cursor: pointer;
+}
+.photo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.lock-icon { font-size: 38px; margin-bottom: 6px; display: inline-block; }
+.timer-grid {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.timer-box {
+  background: var(--pill-bg);
+  border: 1px solid var(--paper-stroke);
+  border-radius: 14px;
+  padding: 7px 10px;
+  min-width: 56px;
+}
+.timer-num { font-size: 20px; font-weight: bold; color: var(--accent); display: block; line-height: 1.1; }
+.timer-lbl { font-size: 10px; color: var(--soft); text-transform: uppercase; letter-spacing: 0.05em; }
 
 .hint {
   font-size: 13px;
@@ -387,7 +493,6 @@ body {
   letter-spacing: 0.04em;
   margin-bottom: 10px;
 }
-
 .bar {
   width: min(280px, 72vw);
   height: 6px;
@@ -396,33 +501,7 @@ body {
   overflow: hidden;
   border: 1px solid var(--card-border);
 }
-.bar i {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--accent);
-  transition: width 0.3s ease;
-}
-
-#restart {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 12px);
-  right: 14px;
-  background: var(--pill-bg);
-  border: 1px solid var(--soft);
-  color: var(--soft);
-  border-radius: 16px;
-  padding: 5px 12px;
-  font-size: 13px;
-  cursor: pointer;
-  z-index: 30;
-  font-family: inherit;
-}
-#restart:hover {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
-}
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s ease; }
 
 .start-btn {
   background: var(--accent);
@@ -437,131 +516,234 @@ body {
   font-family: inherit;
   margin-top: 14px;
 }
-.start-btn:hover {
-  background: #c83255;
-  transform: scale(1.04);
+
+#restart {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 64px);
+  right: 14px;
+  background: var(--pill-bg);
+  border: 1px solid var(--soft);
+  color: var(--soft);
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  z-index: 30;
+  font-family: inherit;
 }
 </style>
 </head>
 <body id="app">
 
-<!-- Бумажный фон с облаками -->
+<div class="tabs-wrap" id="tabs"></div>
+<button class="god-toggle" id="god-toggle">режим бога 🔒</button>
+
 <div class="paper-bg">
-  <div class="cloud cloud-1"></div>
-  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-1 draggable" data-drag-id="cloud1"></div>
+  <div class="cloud cloud-2 draggable" data-drag-id="cloud2"></div>
 </div>
 
-<!-- Любовный декор из вырезанной бумаги -->
-<svg class="decor-item env-left" viewBox="0 0 100 76">
+<svg class="decor-item env-left draggable" data-drag-id="envL" viewBox="0 0 100 76">
   <rect x="6" y="14" width="88" height="56" rx="8" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2.5"/>
   <path d="M8,16 L50,48 L92,16" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M50,36 C46,31 39,34 42,41 L50,49 L58,41 C61,34 54,31 50,36 Z" fill="#e0446a"/>
 </svg>
 
-<svg class="decor-item env-right" viewBox="0 0 100 76">
+<svg class="decor-item env-right draggable" data-drag-id="envR" viewBox="0 0 100 76">
   <rect x="6" y="14" width="88" height="56" rx="8" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2.5"/>
   <path d="M8,16 L50,48 L92,16" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M50,36 C46,31 39,34 42,41 L50,49 L58,41 C61,34 54,31 50,36 Z" fill="#ff6b8b"/>
 </svg>
 
-<svg class="decor-item arrow-decor" viewBox="0 0 180 50">
-  <line x1="16" y1="36" x2="152" y2="14" stroke="#e0446a" stroke-width="2.5" stroke-linecap="round"/>
-  <polygon points="164,12 148,9 151,21" fill="#e0446a"/>
-  <polygon points="10,38 22,31 20,41" fill="#ff8fa7"/>
-  <path d="M90,19 C84,12 73,17 79,26 L90,36 L101,26 C107,17 96,12 90,19 Z" fill="#e0446a"/>
+<svg class="decor-item arrow-decor draggable" data-drag-id="arrow" viewBox="0 0 200 54">
+  <path d="M16,36 L34,26 L42,27 L25,37 Z" fill="#ff8fa7"/>
+  <path d="M18,40 L37,43 L44,41 L26,38 Z" fill="#ff8fa7"/>
+  <path d="M26,35 L42,26 L49,27 L34,36 Z" fill="#f3b8c8"/>
+  <path d="M28,39 L44,42 L51,40 L35,37 Z" fill="#f3b8c8"/>
+  <line x1="18" y1="38" x2="162" y2="17" stroke="#e0446a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M96,21 C90,14 79,19 85,28 L96,38 L107,28 C113,19 102,14 96,21 Z" fill="#e0446a"/>
+  <polygon points="184,14 156,10 160,25" fill="#e0446a"/>
 </svg>
 
-<!-- Парящие сердечки -->
 <div class="floating-hearts" id="hearts-container"></div>
 
-<!-- Парень и девушка ангелочки -->
-<div class="angels-container">
-  <!-- Парень-ангел -->
+<div class="angels-container draggable" data-drag-id="angels">
   <div class="angel angel-boy">
     <svg class="angel-svg" viewBox="0 0 100 120">
-      <!-- Крыло -->
       <path d="M36,44 C8,26 4,58 32,70 C14,80 18,104 42,88" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <!-- Рубашка/жилет и брюки (парень) -->
       <path d="M38,56 L62,56 L64,82 L36,82 Z" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
       <path d="M38,82 L48,82 L46,110 L36,110 Z" fill="#e8b4c3" stroke="#d493a7" stroke-width="1.8"/>
       <path d="M52,82 L62,82 L64,110 L54,110 Z" fill="#e8b4c3" stroke="#d493a7" stroke-width="1.8"/>
-      <!-- Голова -->
       <circle cx="50" cy="39" r="13.5" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <!-- Короткая причёска парня -->
       <path d="M37,37 C38,24 62,24 63,37 C58,31 44,31 37,37 Z" fill="#c97a92"/>
-      <!-- Нимб -->
       <ellipse cx="50" cy="20" rx="14" ry="4.5" fill="none" stroke="#e0446a" stroke-width="2"/>
-      <!-- Глазки и улыбка -->
       <circle cx="55" cy="39" r="1.7" fill="#5a1a2b"/>
       <path d="M53,45 Q56,47 58,45" fill="none" stroke="#5a1a2b" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- Рука с сердечком -->
       <path d="M60,62 L72,66" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M75,62 C72,59 68,61 70,65 L75,70 L80,65 C82,61 78,59 75,62 Z" fill="#e0446a"/>
     </svg>
   </div>
-
   <div class="kiss-heart">♥</div>
-
-  <!-- Девушка-ангел -->
   <div class="angel angel-girl">
     <svg class="angel-svg" viewBox="0 0 100 120">
-      <!-- Крыло -->
       <path d="M64,44 C92,26 96,58 68,70 C86,80 82,104 58,88" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <!-- Платье девушки -->
       <path d="M42,56 L58,56 L70,108 L30,108 Z" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <!-- Голова -->
       <circle cx="50" cy="39" r="13.5" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <!-- Длинные волосы/локоны и цветочек -->
       <path d="M36,38 C35,24 65,24 64,38 C67,48 66,58 61,64 L57,54 L57,41 C53,33 45,33 41,41 L41,54 L37,64 C33,57 33,47 36,38 Z" fill="#e0446a" opacity="0.75"/>
       <circle cx="58" cy="29" r="4" fill="#ff8fa7"/>
-      <!-- Нимб -->
       <ellipse cx="50" cy="20" rx="14" ry="4.5" fill="none" stroke="#e0446a" stroke-width="2"/>
-      <!-- Глазки и улыбка -->
       <circle cx="45" cy="39" r="1.7" fill="#5a1a2b"/>
       <path d="M42,45 Q44,47 47,45" fill="none" stroke="#5a1a2b" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- Рука с сердечком -->
       <path d="M40,62 L28,66" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M25,62 C22,59 18,61 20,65 L25,70 L30,65 C32,61 28,59 25,62 Z" fill="#e0446a"/>
     </svg>
   </div>
 </div>
 
-<div class="count" id="count">0 / 100</div>
+<div class="content-wrapper draggable" data-drag-id="cardWrap">
+  <div class="count" id="count">0 / 100</div>
+  <div class="heart" id="main-heart">♥</div>
+  <div class="card" id="card-box">
+    <button class="close-card-btn" id="close-card" style="display:none" title="Скрыть карточку">✕</button>
+    <div id="card-inner"></div>
+  </div>
+  <button class="reopen-btn" id="reopen-card" style="display:none">Открыть послание ♥</button>
+  <div class="hint" id="hint">нажми, чтобы открыть</div>
+  <div class="bar" id="bar-wrap"><i id="bar"></i></div>
+</div>
+
 <button id="restart" style="display:none">сначала</button>
 
-<div class="content-wrapper">
-  <div class="heart" id="main-heart">♥</div>
-
-  <div class="card" id="card-box">
-    <button class="close-card-btn" id="close-card" style="display:none" title="Скрыть записку">✕</button>
-    <div class="s" id="s">Самой…</div>
-    <div class="w" id="w">Олесе</div>
-    <div id="extra-content"></div>
-  </div>
-
-  <button class="reopen-btn" id="reopen-card" style="display:none">Открыть 101-е признание ♥</button>
-
-  <div class="hint" id="hint">нажми, чтобы открыть</div>
-  <div class="bar"><i id="bar"></i></div>
+<!-- Нижняя панель Режима Бога -->
+<div class="god-panel" id="god-panel">
+  <button class="god-btn save" id="gp-save">💾 Сохранить</button>
+  <button class="god-btn" id="gp-add-slide">➕ Слайд</button>
+  <button class="god-btn danger" id="gp-del-slide">🗑 Слайд</button>
+  <button class="god-btn" id="gp-add-chip">➕ Чип</button>
+  <button class="god-btn" id="gp-export">📋 Экспорт</button>
+  <button class="god-btn danger" id="gp-reset-pos">↩ Позиции</button>
 </div>
 
 <script>
-var W = "любимой,красивой,нежной,родной,удивительной,тёплой,светлой,неповторимой,желанной,притягательной,единственной,прекрасной,восхитительной,чудесной,волшебной,сказочной,обаятельной,очаровательной,ласковой,доброй,милой,сладкой,счастливой,яркой,лучезарной,сияющей,грациозной,изящной,стройной,элегантной,стильной,утончённой,женственной,загадочной,таинственной,неотразимой,умопомрачительной,великолепной,роскошной,бесподобной,несравненной,ослепительной,пленительной,соблазнительной,манящей,нужной,дорогой,ценной,бесценной,верной,надёжной,мудрой,умной,весёлой,смешной,озорной,игривой,весенней,солнечной,лунной,звёздной,мечтательной,романтичной,страстной,горячей,искренней,честной,открытой,заботливой,понимающей,терпеливой,сильной,смелой,отважной,гордой,независимой,талантливой,одарённой,творческой,вдохновляющей,лёгкой,воздушной,хрупкой,трогательной,душевной,сердечной,уютной,домашней,близкой,важной,незаменимой,особенной,уникальной,исключительной,редкой,драгоценной,жемчужной,бархатной,безупречной,лучшей".split(",");
+const MASTER_PASS = "₽1&2@3";
+const STORAGE_KEY = "olesya_card_god_state_v1";
+let isGodMode = false;
 
-var i = 0;
-var cardClosed = false;
+const START_DATE = new Date("2026-11-03T00:00:00+02:00");
+function getMonthUnlockDate(monthNum) {
+  if (monthNum <= 1) return new Date(0);
+  const d = new Date(START_DATE);
+  d.setMonth(d.getMonth() + monthNum);
+  return d;
+}
 
-var s = document.getElementById("s"),
-    w = document.getElementById("w"),
-    extra = document.getElementById("extra-content"),
-    c = document.getElementById("count"),
-    b = document.getElementById("bar"),
-    h = document.getElementById("hint"),
-    r = document.getElementById("restart"),
-    card = document.getElementById("card-box"),
-    closeBtn = document.getElementById("close-card"),
-    reopenBtn = document.getElementById("reopen-card"),
-    hContainer = document.getElementById("hearts-container");
+const DEFAULT_WORDS_1M = "любимой,красивой,нежной,родной,удивительной,тёплой,светлой,неповторимой,желанной,притягательной,единственной,прекрасной,восхитительной,чудесной,волшебной,сказочной,обаятельной,очаровательной,ласковой,доброй,милой,сладкой,счастливой,яркой,лучезарной,сияющей,грациозной,изящной,стройной,элегантной,стильной,утончённой,женственной,загадочной,таинственной,неотразимой,умопомрачительной,великолепной,роскошной,бесподобной,несравненной,ослепительной,пленительной,соблазнительной,манящей,нужной,дорогой,ценной,бесценной,верной,надёжной,мудрой,умной,весёлой,смешной,озорной,игривой,весенней,солнечной,лунной,звёздной,мечтательной,романтичной,страстной,горячей,искренней,честной,открытой,заботливой,понимающей,терпеливой,сильной,смелой,отважной,гордой,независимой,талантливой,одарённой,творческой,вдохновляющей,лёгкой,воздушной,хрупкой,трогательной,душевной,сердечной,уютной,домашней,близкой,важной,незаменимой,особенной,уникальной,исключительной,редкой,драгоценной,жемчужной,бархатной,безупречной,лучшей".split(",");
+
+const DEFAULT_MONTHS_DATA = {
+  2: { title: "2 месяца вместе", slides: [
+    { top: "Вопрос тебе…", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка", "любимая"] },
+    { top: "Ещё один вопрос…", main: "Что я люблю больше всего?", sub: "Твой голос, твои глаза и моменты, когда мы просто рядом." },
+    { top: "И про еду, конечно…", main: "Что я люблю поесть?", chips: ["вкусный ужин дома", "что-то хрустящее и горячее", "то, чем угощаешь ты"] },
+    { top: "2 месяца рядом", main: "С каждым днём ближе", sub: "Дальше будем заполнять этот раздел новыми общими моментами ♥", photos: [null, null] }
+  ]},
+  3: { title: "3 месяца вместе", slides: [
+    { top: "Проверяем память…", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] },
+    { top: "Что я люблю…", main: "Что согревает меня лучше всего?", sub: "Твоя теплота и твоя улыбка даже в самый тяжёлый день." },
+    { top: "Вкусный вопрос", main: "Что я люблю поесть?", chips: ["домашняя еда", "сладкое к чаю", "любимые вкусняшки"] },
+    { top: "Наши 3 месяца", main: "Четверть года позади", sub: "Место под наши любимые кадры третьего месяца:", photos: [null, null] }
+  ]},
+  4: { title: "4 месяца вместе", slides: [{ top: "Наш ритуал", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] }, { top: "4 месяца", main: "Продолжаем историю", photos: [null, null] }] },
+  5: { title: "5 месяцев вместе", slides: [{ top: "Любимые слова", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] }, { top: "5 месяцев", main: "Почти полгода ♥", photos: [null, null] }] },
+  6: { title: "Полгода — 6 месяцев!", slides: [{ top: "Большая дата", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка", "моя родная"] }, { top: "6 месяцев с тобой", main: "Полгода счастья ♥", photos: [null, null] }] },
+  7: { title: "7 месяцев вместе", slides: [{ top: "Снова вопрос", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] }, { top: "7 месяцев", main: "Идём дальше", photos: [null, null] }] },
+  8: { title: "8 месяцев вместе", slides: [{ top: "Наше родное", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] }, { top: "8 месяцев", main: "Восьмой месяц ♥", photos: [null, null] }] },
+  9: { title: "9 месяцев вместе", slides: [{ top: "Фирменный вопрос", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] }, { top: "9 месяцев", main: "Девять месяцев ♥", photos: [null, null] }] },
+  10: { title: "10 месяцев вместе", slides: [{ top: "Снова спрошу", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] }, { top: "10 месяцев", main: "Десятый месяц ♥", photos: [null, null] }] },
+  11: { title: "11 месяцев вместе", slides: [{ top: "Почти год", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка"] }, { top: "11 месяцев", main: "Один шаг до года ♥", photos: [null, null] }] },
+  12: { title: "1 год вместе!", slides: [{ top: "Главный вопрос года", main: "Как я тебя называю?", chips: ["бубик / Бубик", "бубочка / Бубочка", "моя любовь"] }, { top: "1 год с тобой ♥", main: "Спасибо за этот год!", sub: "Дальше — продлим ещё на месяцы и годы.", photos: [null, null] }] }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { months: structuredClone(DEFAULT_MONTHS_DATA), positions: {} };
+    const parsed = JSON.parse(raw);
+    return {
+      months: parsed.months || structuredClone(DEFAULT_MONTHS_DATA),
+      positions: parsed.positions || {}
+    };
+  } catch (e) {
+    return { months: structuredClone(DEFAULT_MONTHS_DATA), positions: {} };
+  }
+}
+
+let STATE = loadState();
+let WORDS_1M = [...DEFAULT_WORDS_1M];
+let activeMonth = 1;
+let stepIndex = 0;
+let cardClosed = false;
+let timerInterval = null;
+
+function doubleConfirm(msg1, msg2) {
+  return confirm(msg1) && confirm(msg2 || "Точно подтверждаешь действие?");
+}
+
+function persistState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+}
+
+function applyPositions() {
+  document.querySelectorAll(".draggable").forEach(el => {
+    const id = el.dataset.dragId;
+    const pos = STATE.positions[id];
+    if (pos) {
+      el.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
+    } else {
+      el.style.transform = "";
+    }
+  });
+}
+
+// Перетаскивание в режиме бога
+let dragEl = null, dragId = null, startX = 0, startY = 0, origX = 0, origY = 0;
+document.addEventListener("pointerdown", (e) => {
+  if (!isGodMode) return;
+  if (e.target.closest("button") || e.target.closest(".tabs-wrap") || e.target.closest(".god-panel")) return;
+  if (e.target.getAttribute("contenteditable") === "true") return;
+  const target = e.target.closest(".draggable");
+  if (!target) return;
+  dragEl = target;
+  dragId = target.dataset.dragId;
+  const cur = STATE.positions[dragId] || { x: 0, y: 0 };
+  origX = cur.x; origY = cur.y;
+  startX = e.clientX; startY = e.clientY;
+  dragEl.setPointerCapture(e.pointerId);
+});
+document.addEventListener("pointermove", (e) => {
+  if (!dragEl) return;
+  const nx = Math.round(origX + (e.clientX - startX));
+  const ny = Math.round(origY + (e.clientY - startY));
+  dragEl.style.transform = `translate(${nx}px, ${ny}px)`;
+  STATE.positions[dragId] = { x: nx, y: ny };
+});
+document.addEventListener("pointerup", () => {
+  if (!dragEl) return;
+  dragEl = null; dragId = null;
+  persistState();
+});
+
+const tabsEl = document.getElementById("tabs");
+const godToggle = document.getElementById("god-toggle");
+const cardBox = document.getElementById("card-box");
+const cardInner = document.getElementById("card-inner");
+const closeBtn = document.getElementById("close-card");
+const reopenBtn = document.getElementById("reopen-card");
+const countEl = document.getElementById("count");
+const barEl = document.getElementById("bar");
+const barWrap = document.getElementById("bar-wrap");
+const hintEl = document.getElementById("hint");
+const restartBtn = document.getElementById("restart");
+const hContainer = document.getElementById("hearts-container");
 
 for (let k = 0; k < 14; k++) {
   let fh = document.createElement("div");
@@ -574,80 +756,275 @@ for (let k = 0; k < 14; k++) {
   hContainer.appendChild(fh);
 }
 
-function show() {
-  var el = w.cloneNode(true);
-  el.removeAttribute("id");
-  w.parentNode.replaceChild(el, w);
-  w = el; w.id = "w";
+function isMonthUnlocked(m) {
+  return m === 1 || isGodMode || new Date() >= getMonthUnlockDate(m);
+}
 
-  card.className = "card";
-  extra.innerHTML = "";
-  r.style.display = "none";
-  closeBtn.style.display = "none";
-  reopenBtn.style.display = "none";
-
-  if (i === 0) {
-    cardClosed = false;
-    card.classList.add("page-0");
-    s.textContent = "Самой…";
-    w.textContent = "Олесе ♥";
-    extra.innerHTML = "<div class='intro-text'>100 нежных слов для тебя,<br>и кое-что самое важное в конце…</div><button class='start-btn' id='start-btn'>Открыть открытку</button>";
-    c.textContent = "0 / 100";
-    b.style.width = "0%";
-    h.textContent = "нажми, чтобы открыть";
-  } else if (i >= 1 && i <= W.length) {
-    cardClosed = false;
-    s.textContent = "самой";
-    w.textContent = W[i - 1];
-    c.textContent = i + " / 100";
-    b.style.width = (i / W.length * 100) + "%";
-    h.textContent = "нажимай, чтобы листать дальше";
-  } else if (i === 101) {
-    card.classList.add("end");
-    s.textContent = "И в сто первый раз…";
-    w.textContent = "Спасибо, любимая, что ты у меня есть!";
-    extra.innerHTML = "<div class='end-sub'>Мы с тобой всего 1 месяц, а чувства у меня к тебе каждый час становятся всё сильней и сильней! ♥</div>";
-    c.textContent = "101 / 101";
-    b.style.width = "100%";
-    h.textContent = "ты самое дорогое, что у меня есть";
-    r.style.display = "block";
-    closeBtn.style.display = "flex";
-    if (cardClosed) {
-      card.classList.add("closed");
-      reopenBtn.style.display = "inline-block";
-    }
+function buildTabs() {
+  tabsEl.innerHTML = "";
+  for (let m = 1; m <= 12; m++) {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn" + (m === activeMonth ? " active" : "");
+    btn.textContent = (m === 12 ? "1 год" : m + " мес") + (isMonthUnlocked(m) ? "" : " 🔒");
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeMonth = m;
+      stepIndex = 0;
+      cardClosed = false;
+      buildTabs();
+      render();
+    });
+    tabsEl.appendChild(btn);
   }
 }
 
-closeBtn.addEventListener("click", function(e) {
-  e.stopPropagation();
-  cardClosed = true;
-  card.classList.add("closed");
-  reopenBtn.style.display = "inline-block";
-});
+function formatDiff(targetDate) {
+  const diff = targetDate - new Date();
+  if (diff <= 0) return null;
+  return {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff % 86400000) / 3600000),
+    mins: Math.floor((diff % 3600000) / 60000),
+    secs: Math.floor((diff % 60000) / 1000)
+  };
+}
 
-reopenBtn.addEventListener("click", function(e) {
-  e.stopPropagation();
-  cardClosed = false;
-  card.classList.remove("closed");
+function renderLockedMonth(m) {
+  const target = getMonthUnlockDate(m);
+  const t = formatDiff(target);
+  const label = m === 12 ? "1 год" : (m + " месяца");
+  barWrap.style.display = "none";
+  closeBtn.style.display = "none";
   reopenBtn.style.display = "none";
-});
+  restartBtn.style.display = "none";
+  cardBox.className = "card";
+  countEl.textContent = (m === 12 ? "1 ГОД" : m + " МЕС") + " · ЗАКРЫТО";
+  if (!t) { renderUnlockedMonth(m); return; }
+  cardInner.innerHTML = `
+    <div class="s">Послание на ${label}</div>
+    <div class="w"><span class="lock-icon">🔒</span><br>Ещё закрыто</div>
+    <div class="sub-note">Откроется ${target.toLocaleDateString("ru-RU")}</div>
+    <div class="timer-grid">
+      <div class="timer-box"><span class="timer-num">${t.days}</span><span class="timer-lbl">дней</span></div>
+      <div class="timer-box"><span class="timer-num">${String(t.hours).padStart(2, "0")}</span><span class="timer-lbl">часов</span></div>
+      <div class="timer-box"><span class="timer-num">${String(t.mins).padStart(2, "0")}</span><span class="timer-lbl">мин</span></div>
+      <div class="timer-box"><span class="timer-num">${String(t.secs).padStart(2, "0")}</span><span class="timer-lbl">сек</span></div>
+    </div>
+  `;
+  hintEl.textContent = "ждём нашу дату";
+}
 
-r.addEventListener("click", function(e) {
+function renderMonth1() {
+  barWrap.style.display = "block";
+  cardBox.className = "card";
+  closeBtn.style.display = "none";
+  reopenBtn.style.display = "none";
+  restartBtn.style.display = "none";
+  if (stepIndex === 0) {
+    cardBox.classList.add("page-0");
+    countEl.textContent = "0 / 100";
+    barEl.style.width = "0%";
+    cardInner.innerHTML = `<div class="s">Самой…</div><div class="w">Олесе ♥</div><div class="sub-note">100 нежных слов для тебя,<br>и кое-что самое важное в конце…</div><button class="start-btn">Открыть открытку</button>`;
+    hintEl.textContent = "нажми, чтобы открыть";
+  } else if (stepIndex >= 1 && stepIndex <= WORDS_1M.length) {
+    countEl.textContent = stepIndex + " / 100";
+    barEl.style.width = (stepIndex / WORDS_1M.length * 100) + "%";
+    cardInner.innerHTML = `<div class="s">самой</div><div class="w">${WORDS_1M[stepIndex - 1]}</div>`;
+    hintEl.textContent = "нажимай, чтобы листать дальше";
+  } else {
+    cardBox.classList.add("end");
+    countEl.textContent = "101 / 101";
+    barEl.style.width = "100%";
+    restartBtn.style.display = "block";
+    closeBtn.style.display = "flex";
+    cardInner.innerHTML = `<div class="s">И в сто первый раз…</div><div class="w">Спасибо, любимая, что ты у меня есть!</div><div class="sub-note">Мы с тобой всего 1 месяц, а чувства у меня к тебе каждый час становятся всё сильней и сильней! ♥</div>`;
+    hintEl.textContent = "ты самое дорогое, что у меня есть";
+    if (cardClosed) { cardBox.classList.add("closed"); reopenBtn.style.display = "inline-block"; }
+  }
+}
+
+function renderUnlockedMonth(m) {
+  if (m === 1) { renderMonth1(); return; }
+  const data = STATE.months[m];
+  const total = data.slides.length;
+  if (stepIndex >= total) stepIndex = total - 1;
+  if (stepIndex < 0) stepIndex = 0;
+  const sl = data.slides[stepIndex];
+  const isLast = stepIndex === total - 1;
+
+  barWrap.style.display = "block";
+  barEl.style.width = (((stepIndex + 1) / total) * 100) + "%";
+  countEl.textContent = data.title.toUpperCase() + " · " + (stepIndex + 1) + "/" + total;
+  cardBox.className = "card" + (isLast ? " end" : "");
+  restartBtn.style.display = isLast ? "block" : "none";
+  closeBtn.style.display = isLast ? "flex" : "none";
+  reopenBtn.style.display = "none";
+
+  const ce = isGodMode ? 'contenteditable="true"' : "";
+  let html = `<div class="s" data-field="top" ${ce}>${sl.top || ""}</div>`;
+  html += `<div class="w" data-field="main" ${ce}>${sl.main || ""}</div>`;
+  if (sl.sub !== undefined || isGodMode) {
+    html += `<div class="sub-note" data-field="sub" ${ce}>${sl.sub || (isGodMode ? "нажми, чтобы написать текст" : "")}</div>`;
+  }
+  if (sl.chips && sl.chips.length) {
+    html += `<div class="chips">${sl.chips.map((ch, idx) => `<span class="chip" data-chip-idx="${idx}" ${ce}>${ch}</span>`).join("")}</div>`;
+  }
+  if (sl.photos) {
+    html += `<div class="photo-grid">${sl.photos.map((src, idx) => `
+      <div class="photo-slot" data-photo-idx="${idx}">
+        ${src ? `<img src="${src}" alt="Фото ${idx + 1}">` : `<span>📷 Фото ${idx + 1}</span><span>${isGodMode ? "нажми, чтобы вставить URL" : "добавим сюда"}</span>`}
+      </div>
+    `).join("")}</div>`;
+  }
+
+  cardInner.innerHTML = html;
+  hintEl.textContent = isGodMode ? "режим бога: правь текст, таскай элементы" : (isLast ? "можно свернуть карточку кнопкой ✕" : "нажимай, чтобы листать дальше");
+
+  if (isGodMode) {
+    cardInner.querySelectorAll("[data-field]").forEach(el => {
+      el.addEventListener("blur", () => {
+        sl[el.dataset.field] = el.innerText.trim();
+        persistState();
+      });
+    });
+    cardInner.querySelectorAll("[data-chip-idx]").forEach(el => {
+      el.addEventListener("blur", () => {
+        sl.chips[Number(el.dataset.chipIdx)] = el.innerText.trim();
+        persistState();
+      });
+    });
+    cardInner.querySelectorAll("[data-photo-idx]").forEach(el => {
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const idx = Number(el.dataset.photoIdx);
+        const url = prompt("Вставь ссылку на фото (оставь пустым, чтобы очистить):", sl.photos[idx] || "");
+        if (url === null) return;
+        if (!doubleConfirm("Заменить фото в этом слоте?", "Подтверждаешь сохранение нового фото?")) return;
+        sl.photos[idx] = url.trim() || null;
+        persistState();
+        render();
+      });
+    });
+  }
+
+  if (isLast && cardClosed) { cardBox.classList.add("closed"); reopenBtn.style.display = "inline-block"; }
+}
+
+function render() {
+  if (timerInterval) clearInterval(timerInterval);
+  document.body.classList.toggle("god-mode", isGodMode);
+  godToggle.textContent = isGodMode ? "режим бога 👑" : "режим бога 🔒";
+  godToggle.classList.toggle("active", isGodMode);
+  applyPositions();
+
+  if (isMonthUnlocked(activeMonth)) {
+    renderUnlockedMonth(activeMonth);
+  } else {
+    renderLockedMonth(activeMonth);
+    timerInterval = setInterval(() => renderLockedMonth(activeMonth), 1000);
+  }
+}
+
+godToggle.addEventListener("click", (e) => {
   e.stopPropagation();
-  i = 0;
-  show();
-});
-
-document.body.addEventListener("click", function(e) {
-  if (e.target.closest("button")) return;
-  if (i < 101) {
-    i++;
-    show();
+  if (isGodMode) {
+    if (!doubleConfirm("Выйти из режима бога?", "Все несохранённые правки в тексте нужно сохранить заранее. Выходим?")) return;
+    isGodMode = false;
+    if (!isMonthUnlocked(activeMonth)) activeMonth = 1;
+    stepIndex = 0;
+    buildTabs();
+    render();
+    return;
+  }
+  const entered = prompt("Пароль для режима бога:");
+  if (entered === MASTER_PASS) {
+    isGodMode = true;
+    buildTabs();
+    render();
+  } else if (entered !== null) {
+    alert("Неверный пароль");
   }
 });
 
-show();
+document.getElementById("gp-save").addEventListener("click", () => {
+  if (!doubleConfirm("Сохранить все изменения в открытке?", "Подтверждаешь запись изменений?")) return;
+  persistState();
+  alert("Сохранено!");
+});
+document.getElementById("gp-add-slide").addEventListener("click", () => {
+  if (activeMonth === 1) { alert("Для 1-го месяца редактируются месяцы 2–12."); return; }
+  if (!doubleConfirm("Добавить новый слайд в этот месяц?", "Создаём пустой слайд?")) return;
+  STATE.months[activeMonth].slides.push({ top: "Новый вопрос", main: "Заголовок", sub: "Текст…", chips: ["бубик / Бубик"] });
+  stepIndex = STATE.months[activeMonth].slides.length - 1;
+  persistState();
+  render();
+});
+document.getElementById("gp-del-slide").addEventListener("click", () => {
+  if (activeMonth === 1) return;
+  if (STATE.months[activeMonth].slides.length <= 1) { alert("Нельзя удалить последний слайд."); return; }
+  if (!doubleConfirm("Удалить текущий слайд?", "Это действие нельзя отменить. Точно удалить?")) return;
+  STATE.months[activeMonth].slides.splice(stepIndex, 1);
+  stepIndex = Math.max(0, stepIndex - 1);
+  persistState();
+  render();
+});
+document.getElementById("gp-add-chip").addEventListener("click", () => {
+  if (activeMonth === 1) return;
+  const txt = prompt("Текст нового чипа (например, бубочка / Бубочка):");
+  if (!txt) return;
+  if (!doubleConfirm("Добавить чип «" + txt + "»?", "Подтверждаешь?")) return;
+  const sl = STATE.months[activeMonth].slides[stepIndex];
+  if (!sl.chips) sl.chips = [];
+  sl.chips.push(txt.trim());
+  persistState();
+  render();
+});
+document.getElementById("gp-export").addEventListener("click", () => {
+  const json = JSON.stringify(STATE, null, 2);
+  navigator.clipboard?.writeText(json).then(
+    () => alert("JSON скопирован в буфер!"),
+    () => prompt("Скопируй вручную:", json)
+  );
+});
+document.getElementById("gp-reset-pos").addEventListener("click", () => {
+  if (!doubleConfirm("Сбросить позиции всех перетащенных элементов?", "Вернуть всё на исходные места?")) return;
+  STATE.positions = {};
+  persistState();
+  applyPositions();
+});
+
+closeBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  cardClosed = true;
+  cardBox.classList.add("closed");
+  reopenBtn.style.display = "inline-block";
+});
+reopenBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  cardClosed = false;
+  cardBox.classList.remove("closed");
+  reopenBtn.style.display = "none";
+});
+restartBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  stepIndex = 0;
+  cardClosed = false;
+  render();
+});
+document.body.addEventListener("click", (e) => {
+  if (isGodMode) return;
+  if (e.target.closest("button") || e.target.closest(".tabs-wrap") || e.target.closest(".god-panel")) return;
+  if (!isMonthUnlocked(activeMonth)) return;
+  if (activeMonth === 1) {
+    if (stepIndex < WORDS_1M.length + 1) { stepIndex++; render(); }
+  } else {
+    const total = STATE.months[activeMonth].slides.length;
+    if (stepIndex < total - 1) { stepIndex++; render(); }
+  }
+});
+
+buildTabs();
+render();
 </script>
 </body>
 </html>
