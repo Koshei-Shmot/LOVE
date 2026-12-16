@@ -12,14 +12,13 @@
   --accent: #e0446a;
   --accent-soft: #ff6b8b;
   --soft: #9e4f63;
-  --card-bg: rgba(255, 255, 255, 0.9);
-  --card-border: rgba(255, 255, 255, 0.96);
-  --pill-bg: rgba(255, 255, 255, 0.8);
+  --card-bg: rgba(255, 255, 255, 0.94);
+  --card-border: rgba(255, 255, 255, 0.98);
+  --pill-bg: rgba(255, 255, 255, 0.85);
   --paper-white: #fff9fa;
   --paper-stroke: #f3b8c8;
   --paper-shadow: 0 6px 16px rgba(90, 26, 43, 0.14);
-  --paper-shadow-deep: 0 12px 28px rgba(90, 26, 43, 0.18);
-  box-sizing: border-box;
+  --paper-shadow-deep: 0 12px 28px rgba(90, 26, 43, 0.2);
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -31,9 +30,9 @@
     --accent: #ff6b8b;
     --accent-soft: #ff8fa7;
     --soft: #e0a7b8;
-    --card-bg: rgba(46, 14, 25, 0.89);
-    --card-border: rgba(255, 143, 167, 0.28);
-    --pill-bg: rgba(58, 18, 32, 0.85);
+    --card-bg: rgba(46, 14, 25, 0.94);
+    --card-border: rgba(255, 143, 167, 0.3);
+    --pill-bg: rgba(58, 18, 32, 0.88);
     --paper-white: #fff2f5;
     --paper-stroke: #d97b96;
     --paper-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
@@ -58,68 +57,38 @@ body {
 }
 body.god-mode { user-select: text; }
 
-/* Праздничное оповещение сверху */
-.holiday-banner {
+/* Оповещение праздника */
+.holiday-toast {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  top: calc(env(safe-area-inset-top, 0px) + 46px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(560px, 96vw);
+  width: min(540px, 94vw);
   background: var(--accent);
   color: #fff;
-  border-radius: 18px;
-  padding: 8px 14px;
+  border-radius: 16px;
+  padding: 8px 12px;
   font-size: 12px;
   font-weight: bold;
   display: none;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  z-index: 65;
+  z-index: 60;
   box-shadow: var(--paper-shadow);
-  animation: pop-in 0.35s ease;
 }
-.holiday-banner.show { display: flex; }
-.holiday-banner button {
-  background: rgba(255, 255, 255, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+.holiday-toast.show { display: flex; }
+.holiday-toast button {
+  background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255,255,255,0.5);
   color: #fff;
-  border-radius: 12px;
-  padding: 3px 8px;
-  font-size: 11px;
+  border-radius: 10px;
+  padding: 2px 7px;
   cursor: pointer;
-  font-family: inherit;
 }
 
-.tabs-wrap {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(560px, 96vw);
-  display: none;
-  gap: 5px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  z-index: 40;
-  background: var(--pill-bg);
-  padding: 5px 7px;
-  border-radius: 22px;
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(8px);
-}
-body.view-cards .tabs-wrap { display: flex; }
-body.has-holiday.view-cards .tabs-wrap { top: calc(env(safe-area-inset-top, 0px) + 50px); }
-.tabs-wrap::-webkit-scrollbar { display: none; }
-
-.tab-btn {
-  background: transparent; border: none; color: var(--soft);
-  font-family: inherit; font-size: 12px; font-weight: bold;
-  padding: 5px 10px; border-radius: 15px; cursor: pointer; white-space: nowrap; flex: 0 0 auto;
-}
-.tab-btn.active { background: var(--accent); color: #fff; }
-
-.top-actions {
+/* Верхняя панель действий */
+.topbar {
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 8px);
   left: 50%;
@@ -128,1358 +97,1036 @@ body.has-holiday.view-cards .tabs-wrap { top: calc(env(safe-area-inset-top, 0px)
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
+  gap: 5px;
+  z-index: 50;
+}
+.pill {
+  background: var(--pill-bg);
+  border: 1px solid var(--paper-stroke);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 5px 9px;
+  font-size: 11px;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.pill.miss { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pill.god.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Вкладки месяцев (только на экране открыток) */
+.months-bar {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 96vw);
+  display: none;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
   z-index: 45;
-  pointer-events: none;
+  background: var(--pill-bg);
+  padding: 5px 7px;
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
 }
-body.view-cards .top-actions { top: calc(env(safe-area-inset-top, 0px) + 48px); }
-body.has-holiday .top-actions { top: calc(env(safe-area-inset-top, 0px) + 50px); }
-body.has-holiday.view-cards .top-actions { top: calc(env(safe-area-inset-top, 0px) + 92px); }
-.top-actions button { pointer-events: auto; }
-
-.miss-btn, .god-toggle, .mini-pill {
-  background: var(--pill-bg); border: 1px solid var(--paper-stroke); color: var(--accent);
-  border-radius: 15px; padding: 5px 9px; font-size: 11px; font-weight: bold;
-  font-family: inherit; cursor: pointer; backdrop-filter: blur(8px);
+body.screen-cards .months-bar { display: flex; }
+.months-bar::-webkit-scrollbar { display: none; }
+.m-tab {
+  background: transparent; border: none; color: var(--soft);
+  font-family: inherit; font-size: 12px; font-weight: bold;
+  padding: 4px 9px; border-radius: 12px; cursor: pointer; white-space: nowrap;
 }
-.miss-btn { background: var(--accent); color: #fff; border-color: var(--accent); }
-.god-toggle { color: var(--soft); }
-.god-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.m-tab.active { background: var(--accent); color: #fff; }
 
-.miss-toast {
+/* Тост «Я тоже❤️» */
+.miss-modal {
   position: fixed; inset: 0; background: rgba(34, 11, 19, 0.72); backdrop-filter: blur(6px);
-  display: none; flex-direction: column; align-items: center; justify-content: center;
-  z-index: 120; padding: 20px;
+  display: none; align-items: center; justify-content: center; z-index: 120; padding: 20px;
 }
-.miss-toast.show { display: flex; }
-.miss-box {
-  background: var(--card-bg); border: 2px solid var(--accent); border-radius: 26px;
-  padding: 26px 22px; max-width: 360px; width: 100%; box-shadow: var(--paper-shadow-deep);
-  animation: pop-in 0.35s ease;
+.miss-modal.show { display: flex; }
+.miss-card {
+  background: var(--card-bg); border: 2px solid var(--accent); border-radius: 24px;
+  padding: 24px 20px; max-width: 350px; width: 100%; box-shadow: var(--paper-shadow-deep);
 }
-.miss-title { font-size: 32px; font-weight: bold; color: var(--accent); }
-.miss-sub { font-size: 14px; color: var(--soft); margin-top: 8px; }
-.miss-link {
+.miss-big { font-size: 30px; font-weight: bold; color: var(--accent); }
+.miss-txt { font-size: 14px; color: var(--soft); margin-top: 8px; }
+.miss-a {
   display: inline-block; margin-top: 14px; background: var(--accent); color: #fff;
-  text-decoration: none; padding: 8px 18px; border-radius: 16px; font-size: 13px; font-weight: bold;
+  text-decoration: none; padding: 8px 16px; border-radius: 14px; font-size: 13px; font-weight: bold;
 }
 
-.god-panel {
-  position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); left: 50%;
-  transform: translateX(-50%); width: min(600px, 96vw); display: none; flex-wrap: wrap;
-  gap: 6px; justify-content: center; background: rgba(20, 10, 15, 0.92);
-  border: 1px solid rgba(255, 143, 167, 0.45); border-radius: 18px; padding: 8px;
-  z-index: 90; backdrop-filter: blur(10px);
-}
-body.god-mode .god-panel { display: flex; }
-.god-btn {
-  background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffe3ea; border-radius: 12px; padding: 6px 10px; font-size: 11px; font-family: inherit; cursor: pointer;
-}
-.god-btn.save { background: var(--accent); border-color: var(--accent); font-weight: bold; }
-.god-btn.danger { border-color: #ff6b6b; color: #ffb3b3; }
-
-.draggable { touch-action: none; }
-body.god-mode .draggable { cursor: move !important; outline: 1.5px dashed rgba(255, 107, 139, 0.75); outline-offset: 4px; }
-body.god-mode [contenteditable="true"] { outline: 1px dashed rgba(255, 227, 234, 0.6); border-radius: 6px; padding: 1px 4px; cursor: text; }
-
+/* Бумажный декор и ангелочки */
 .paper-bg { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-body.god-mode .paper-bg, body.god-mode .decor-item, body.god-mode .angels-container { pointer-events: auto; }
 .cloud {
   position: absolute; background: var(--paper-white); border: 1.5px solid var(--paper-stroke);
-  border-radius: 40px; opacity: 0.72; filter: drop-shadow(var(--paper-shadow));
-  animation: float-cloud 16s ease-in-out infinite alternate;
+  border-radius: 40px; opacity: 0.68; filter: drop-shadow(var(--paper-shadow));
 }
-.cloud::before, .cloud::after { content: ''; position: absolute; background: inherit; border: inherit; border-bottom: none; border-radius: 50%; }
-.cloud-1 { width: 132px; height: 40px; top: 15%; left: -24px; animation-duration: 18s; }
-.cloud-1::before { width: 56px; height: 56px; top: -25px; left: 22px; }
-.cloud-1::after { width: 46px; height: 46px; top: -17px; left: 64px; }
-.cloud-2 { width: 114px; height: 36px; top: 23%; right: -20px; animation-duration: 14s; }
-.cloud-2::before { width: 46px; height: 46px; top: -21px; left: 18px; }
-.cloud-2::after { width: 40px; height: 40px; top: -13px; left: 52px; }
-@keyframes float-cloud { 0% { transform: translateX(0) translateY(0); } 100% { transform: translateX(14px) translateY(-8px); } }
-
-.decor-item { position: fixed; pointer-events: none; z-index: 2; filter: drop-shadow(var(--paper-shadow)); }
-.env-left { top: 31%; left: 3%; width: 54px; animation: sway-left 6s ease-in-out infinite; }
-.env-right { top: 37%; right: 3%; width: 52px; animation: sway-right 7s ease-in-out infinite; }
-.arrow-decor { top: 17%; left: 50%; width: 126px; transform: translateX(-50%) rotate(-6deg); opacity: 0.7; animation: arrow-pulse 4s ease-in-out infinite; }
-@keyframes sway-left { 0%, 100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-8px); } }
-@keyframes sway-right { 0%, 100% { transform: rotate(11deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-9px); } }
-@keyframes arrow-pulse { 0%, 100% { transform: translateX(-50%) rotate(-6deg) scale(1); } 50% { transform: translateX(-50%) rotate(-3deg) scale(1.04); } }
-
+.cloud-1 { width: 120px; height: 36px; top: 16%; left: -20px; }
+.cloud-2 { width: 104px; height: 32px; top: 24%; right: -16px; }
 .floating-hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
 .f-heart { position: absolute; color: var(--accent-soft); opacity: 0.25; animation: float-h 12s linear infinite; }
 @keyframes float-h {
-  0% { transform: translateY(105vh) rotate(0deg) scale(0.8); opacity: 0; }
-  12% { opacity: 0.35; }
-  88% { opacity: 0.35; }
-  100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+  0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.35; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
 }
 
-.angels-container {
-  position: fixed; bottom: 10%; left: 50%; transform: translateX(-50%);
-  width: min(320px, 90vw); height: 104px; display: flex; justify-content: space-between;
-  align-items: flex-end; padding: 0 12px; pointer-events: none; z-index: 3;
+.angels {
+  position: fixed; bottom: 8%; left: 50%; transform: translateX(-50%);
+  width: min(300px, 88vw); height: 88px; display: flex; justify-content: space-between;
+  align-items: flex-end; padding: 0 12px; pointer-events: none; z-index: 2;
 }
-.angel { position: relative; width: 80px; height: 96px; filter: drop-shadow(var(--paper-shadow)); }
-.angel-boy { animation: boy-kiss 5s ease-in-out infinite; transform-origin: bottom center; }
-.angel-girl { animation: girl-kiss 5s ease-in-out infinite; transform-origin: bottom center; }
-@keyframes boy-kiss {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  42% { transform: translateY(-7px) rotate(5deg); }
-  50% { transform: translateY(-9px) rotate(18deg) translateX(24px); }
-  58% { transform: translateY(-7px) rotate(5deg); }
+.angel-svg { width: 70px; height: 84px; }
+.angel-boy { animation: b-kiss 5s ease-in-out infinite; transform-origin: bottom center; }
+.angel-girl { animation: g-kiss 5s ease-in-out infinite; transform-origin: bottom center; }
+@keyframes b-kiss {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(16deg) translateX(20px); }
 }
-@keyframes girl-kiss {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  42% { transform: translateY(-7px) rotate(-5deg); }
-  50% { transform: translateY(-9px) rotate(-18deg) translateX(-24px); }
-  58% { transform: translateY(-7px) rotate(-5deg); }
-}
-.angel-svg { width: 80px; height: 96px; overflow: visible; }
-.kiss-heart {
-  position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%) scale(0);
-  font-size: 24px; color: var(--accent); animation: kiss-heart-anim 5s ease-in-out infinite;
-}
-@keyframes kiss-heart-anim {
-  0%, 43%, 59%, 100% { transform: translateX(-50%) scale(0); opacity: 0; }
-  49%, 53% { transform: translateX(-50%) translateY(-20px) scale(1.35); opacity: 1; }
+@keyframes g-kiss {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-16deg) translateX(-20px); }
 }
 
-.content-wrapper {
-  position: relative; z-index: 10; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; width: 100%; max-width: 550px; margin-top: 38px;
+/* Основной контейнер */
+.stage {
+  position: relative; z-index: 10; width: 100%; max-width: 540px;
+  display: flex; flex-direction: column; align-items: center; margin-top: 22px;
 }
-.count { font-size: 12px; color: var(--soft); letter-spacing: 0.14em; font-weight: bold; margin-bottom: 3px; }
-.heart { font-size: 34px; color: var(--accent); animation: beat 1.6s infinite; margin-bottom: 4px; }
-@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+body.screen-cards .stage { margin-top: 52px; }
 
-.card {
-  position: relative; margin: 6px 0 12px; padding: 22px 18px 20px;
-  background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 26px;
-  box-shadow: var(--paper-shadow-deep); width: 100%; max-height: 62vh; overflow-y: auto;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  backdrop-filter: blur(10px); animation: card-rise 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.18);
-}
-@keyframes card-rise { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
-.card.closed { display: none; }
+.kicker { font-size: 11px; color: var(--soft); letter-spacing: 0.12em; font-weight: bold; }
+.main-heart { font-size: 30px; color: var(--accent); margin: 2px 0 6px; animation: beat 1.6s infinite; }
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
 
-.close-card-btn {
-  position: absolute; top: 10px; right: 10px; width: 28px; height: 28px;
-  border-radius: 50%; background: var(--pill-bg); border: 1px solid var(--paper-stroke);
-  color: var(--soft); font-size: 14px; cursor: pointer;
+.panel {
+  width: 100%; max-height: 66vh; overflow-y: auto;
+  background: var(--card-bg); border: 2px solid var(--card-border);
+  border-radius: 24px; padding: 20px 16px; box-shadow: var(--paper-shadow-deep);
+  backdrop-filter: blur(10px);
 }
-.reopen-btn {
-  background: var(--card-bg); border: 1.5px solid var(--accent); color: var(--accent);
-  padding: 9px 20px; border-radius: 20px; font-size: 14px; font-weight: bold;
-  font-family: inherit; cursor: pointer; margin: 10px 0 16px; animation: pop-in 0.35s ease;
-}
+.panel.hidden { display: none; }
 
-.s { font-size: clamp(15px, 4vw, 20px); color: var(--soft); font-style: italic; margin-bottom: 4px; animation: pop-in 0.3s ease; }
-.w { font-size: clamp(22px, 6.2vw, 36px); color: var(--accent); font-weight: bold; line-height: 1.18; word-break: break-word; animation: pop-in 0.42s ease; }
-.sub-note { font-size: clamp(13px, 3.5vw, 15px); color: var(--ink); margin-top: 8px; line-height: 1.38; animation: pop-in 0.5s ease; }
+.lead { font-size: clamp(14px, 3.8vw, 18px); color: var(--soft); font-style: italic; }
+.heading { font-size: clamp(22px, 5.8vw, 32px); color: var(--accent); font-weight: bold; margin-top: 2px; line-height: 1.18; }
+.desc { font-size: 13px; color: var(--ink); margin-top: 8px; line-height: 1.38; }
 
-.hub-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 450px;
-  margin-top: 12px; animation: pop-in 0.45s ease;
+/* 2 главные кнопки на стартовом экране */
+.home-two-btns {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; width: 100%;
 }
-.hub-big-btn {
+.big-choice {
   background: var(--pill-bg); border: 2px solid var(--paper-stroke); border-radius: 20px;
-  padding: 14px 10px; color: var(--ink); font-family: inherit; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  box-shadow: var(--paper-shadow); transition: transform 0.18s, border-color 0.2s;
+  padding: 18px 10px; font-family: inherit; color: var(--ink); cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  box-shadow: var(--paper-shadow);
 }
-.hub-big-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-.hub-big-icon { font-size: 24px; }
-.hub-big-title { font-size: 14px; font-weight: bold; color: var(--accent); }
-.hub-big-sub { font-size: 11px; color: var(--soft); }
+.big-choice:hover { border-color: var(--accent); transform: translateY(-2px); }
+.big-choice .ico { font-size: 28px; }
+.big-choice .ttl { font-size: 15px; font-weight: bold; color: var(--accent); }
+.big-choice .sub { font-size: 11px; color: var(--soft); }
 
-.wishlist { width: 100%; max-width: 420px; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; text-align: left; }
-.wish-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  background: var(--pill-bg); border: 1px solid var(--paper-stroke); border-radius: 13px;
-  padding: 8px 11px; font-size: 13px;
+.sub-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+
+/* Альбом 2 стороны */
+.side-switch { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+.album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.album-box {
+  border: 1.5px dashed var(--paper-stroke); border-radius: 14px; padding: 8px;
+  background: var(--pill-bg); min-height: 124px; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between; gap: 6px;
 }
-.wish-item.done span { text-decoration: line-through; opacity: 0.65; }
+.album-box img, .album-box video { width: 100%; max-height: 110px; object-fit: cover; border-radius: 10px; }
 
-.holiday-card-list { width: 100%; max-width: 430px; margin-top: 10px; display: flex; flex-direction: column; gap: 7px; text-align: left; }
-.holiday-row {
-  background: var(--pill-bg); border: 1px solid var(--paper-stroke); border-radius: 14px;
-  padding: 9px 12px; font-size: 13px;
+/* Кнопки, списки, формы */
+.btn {
+  background: var(--accent); color: #fff; border: none; border-radius: 16px;
+  padding: 8px 14px; font-size: 12px; font-weight: bold; font-family: inherit; cursor: pointer;
 }
-.holiday-row b { color: var(--accent); }
+.btn.ghost { background: var(--pill-bg); color: var(--accent); border: 1.5px solid var(--accent); }
+.btn.sm { padding: 5px 9px; font-size: 11px; border-radius: 11px; }
 
-.album-sides { display: flex; gap: 8px; margin-top: 8px; }
-.media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
-.media-slot {
-  aspect-ratio: 4 / 3; border-radius: 14px; border: 1.5px dashed var(--paper-stroke);
-  background: var(--pill-bg); display: flex; flex-direction: column; align-items: center;
-  justify-content: center; padding: 6px; font-size: 11px; color: var(--soft); overflow: hidden;
-}
-.media-slot img, .media-slot video { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-
-.envelope-box {
-  margin-top: 10px; padding: 14px; border-radius: 20px; border: 1.5px solid var(--paper-stroke);
-  background: var(--pill-bg); width: 100%; max-width: 400px; animation: pop-in 0.4s ease;
-}
-.secret-note {
-  margin-top: 10px; padding: 11px; border-radius: 14px; background: var(--card-bg);
-  border: 1px dashed var(--accent); color: var(--accent); font-weight: bold; font-size: 14px;
-  animation: pop-in 0.4s ease;
-}
-
-.summary-list { text-align: left; width: 100%; max-width: 440px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-.summary-item { background: var(--pill-bg); border: 1px solid var(--paper-stroke); border-radius: 13px; padding: 8px 11px; }
-
-.timer-grid { display: flex; gap: 6px; margin-top: 10px; justify-content: center; flex-wrap: wrap; animation: pop-in 0.45s ease; }
-.timer-box { background: var(--pill-bg); border: 1px solid var(--paper-stroke); border-radius: 12px; padding: 6px 8px; min-width: 52px; }
-.timer-num { font-size: 18px; font-weight: bold; color: var(--accent); display: block; line-height: 1.1; }
-.timer-lbl { font-size: 9px; color: var(--soft); text-transform: uppercase; }
-
-.opt-list { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 420px; margin-top: 10px; animation: pop-in 0.45s ease; }
-.opt-btn {
+.opts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; width: 100%; max-width: 420px; margin-inline: auto; }
+.opt {
   background: var(--pill-bg); border: 1.5px solid var(--paper-stroke); color: var(--ink);
-  border-radius: 14px; padding: 8px 12px; font-size: 13px; font-family: inherit; cursor: pointer;
+  border-radius: 13px; padding: 8px 11px; font-size: 13px; font-family: inherit; cursor: pointer;
 }
-.opt-btn.correct { background: #2e8b57; color: #fff; border-color: #2e8b57; font-weight: bold; }
-.opt-btn.wrong { background: #b8324a; color: #fff; border-color: #b8324a; }
-.opt-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: bold; }
+.opt.ok { background: #2e8b57; color: #fff; border-color: #2e8b57; font-weight: bold; }
+.opt.bad { background: #b8324a; color: #fff; border-color: #b8324a; }
+.opt.sel { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: bold; }
 
-.form-box { display: flex; flex-direction: column; gap: 7px; width: 100%; max-width: 420px; margin-top: 8px; animation: pop-in 0.45s ease; }
-.form-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-select, input, textarea {
+.box-note {
+  margin-top: 10px; padding: 12px; border-radius: 14px;
+  background: var(--pill-bg); border: 1.5px dashed var(--accent);
+  font-size: 14px; font-weight: bold; color: var(--accent);
+}
+
+.summary-box { text-align: left; margin-top: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.summary-row { background: var(--pill-bg); border: 1px solid var(--paper-stroke); border-radius: 12px; padding: 8px 11px; }
+
+.timers { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.t-cell { background: var(--pill-bg); border: 1px solid var(--paper-stroke); border-radius: 11px; padding: 6px 8px; min-width: 50px; }
+.t-num { font-size: 17px; font-weight: bold; color: var(--accent); display: block; }
+.t-lbl { font-size: 9px; color: var(--soft); text-transform: uppercase; }
+
+.form-stack { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; max-width: 420px; width: 100%; margin-inline: auto; }
+.row-flex { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+input, select, textarea {
   background: var(--pill-bg); border: 1.5px solid var(--paper-stroke); color: var(--ink);
-  border-radius: 13px; padding: 7px 10px; font-size: 12px; font-family: inherit; width: 100%;
+  border-radius: 12px; padding: 7px 10px; font-size: 12px; font-family: inherit; width: 100%;
 }
-.form-row select { flex: 1 1 120px; width: auto; }
+.row-flex select { width: auto; flex: 1 1 110px; }
 
-.action-btn {
-  background: var(--accent); color: #fff; border: none; border-radius: 18px;
-  padding: 8px 16px; font-size: 12px; font-weight: bold; font-family: inherit; cursor: pointer;
-  box-shadow: 0 4px 12px rgba(224, 68, 106, 0.25); animation: pop-in 0.45s ease;
+.wish-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; text-align: left; }
+.wish-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: var(--pill-bg); border: 1px solid var(--paper-stroke); border-radius: 12px;
+  padding: 8px 10px; font-size: 13px;
 }
-.action-btn.sec { background: var(--pill-bg); color: var(--accent); border: 1.5px solid var(--accent); box-shadow: none; }
+.wish-row.done span { text-decoration: line-through; opacity: 0.65; }
 
-.hint {
-  font-size: 12px; color: var(--soft); background: var(--pill-bg);
-  padding: 4px 12px; border-radius: 12px; border: 1px solid var(--card-border); margin-bottom: 8px;
+.footer-hint {
+  margin-top: 8px; font-size: 11px; color: var(--soft);
+  background: var(--pill-bg); padding: 4px 12px; border-radius: 12px;
+  border: 1px solid var(--card-border);
 }
-.bar { width: min(280px, 72vw); height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; border: 1px solid var(--card-border); }
-.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s ease; }
+.progress { width: min(260px, 70vw); height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; margin-top: 6px; display: none; }
+body.screen-cards .progress { display: block; }
+.progress > i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width 0.25s; }
 
-#restart {
-  position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); right: 12px;
-  background: var(--pill-bg); border: 1px solid var(--soft); color: var(--soft);
-  border-radius: 14px; padding: 4px 10px; font-size: 11px; cursor: pointer; z-index: 30; font-family: inherit;
+/* Панель Режима Бога */
+.god-bar {
+  position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); left: 50%;
+  transform: translateX(-50%); display: none; flex-wrap: wrap; gap: 5px; justify-content: center;
+  background: rgba(20, 10, 15, 0.94); border: 1px solid rgba(255, 143, 167, 0.45);
+  border-radius: 16px; padding: 7px; z-index: 95; width: min(560px, 96vw);
 }
+body.god-mode .god-bar { display: flex; }
+.god-bar button {
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+  color: #ffe3ea; border-radius: 10px; padding: 5px 9px; font-size: 11px; cursor: pointer; font-family: inherit;
+}
+.god-bar button.ok-btn { background: var(--accent); border-color: var(--accent); font-weight: bold; }
+body.god-mode [contenteditable="true"] { outline: 1px dashed rgba(255, 107, 139, 0.8); border-radius: 6px; padding: 1px 4px; }
 </style>
 </head>
-<body id="app" class="view-home">
+<body class="screen-home">
 
-<!-- Оповещение-поздравление для праздников (14 фев, 13.10.2008 ДР и др.) -->
-<div class="holiday-banner" id="holiday-banner">
-  <span id="holiday-banner-text"></span>
-  <button id="holiday-banner-close">✕</button>
+<div class="topbar">
+  <button class="pill" id="btn-home">🏠 Главная</button>
+  <button class="pill miss" id="btn-miss">Я скучаю ♥</button>
+  <button class="pill" id="btn-holidays">🎉 Праздники</button>
+  <button class="pill" id="btn-wish">🎁 Желания</button>
+  <button class="pill god" id="btn-god">режим бога 🔒</button>
 </div>
 
-<div class="tabs-wrap" id="tabs"></div>
+<div class="months-bar" id="months-bar"></div>
 
-<div class="top-actions">
-  <button class="mini-pill" id="home-btn">🏠 Главная</button>
-  <button class="miss-btn" id="miss-btn">Я скучаю ♥</button>
-  <button class="mini-pill" id="holidays-pill-btn">🎉 Праздники</button>
-  <button class="mini-pill" id="wish-pill-btn">🎁 Желания</button>
-  <button class="god-toggle" id="god-toggle">режим бога 🔒</button>
+<div class="holiday-toast" id="holiday-toast">
+  <span id="holiday-toast-text"></span>
+  <button id="holiday-toast-x">✕</button>
 </div>
 
-<div class="miss-toast" id="miss-toast">
-  <div class="miss-box">
-    <div class="miss-title">Я тоже❤️</div>
-    <div class="miss-sub" id="miss-countdown">Через 3 сек перекину в чат к тебе…</div>
-    <a class="miss-link" id="miss-tg-link" href="https://t.me/NARKOZZZZN" target="_blank" rel="noopener">Перейти сразу в ТГ</a>
+<div class="miss-modal" id="miss-modal">
+  <div class="miss-card">
+    <div class="miss-big">Я тоже❤️</div>
+    <div class="miss-txt" id="miss-sec">Через 3 сек перекину в чат к тебе…</div>
+    <a class="miss-a" id="miss-go" href="https://t.me/NARKOZZZZN" target="_blank" rel="noopener">Открыть чат сразу</a>
   </div>
 </div>
 
-<!-- Бумажный фон -->
 <div class="paper-bg">
-  <div class="cloud cloud-1 draggable" data-drag-id="cloud1"></div>
-  <div class="cloud cloud-2 draggable" data-drag-id="cloud2"></div>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+</div>
+<div class="floating-hearts" id="f-hearts"></div>
+
+<div class="angels">
+  <svg class="angel-svg angel-boy" viewBox="0 0 100 120">
+    <path d="M36,44 C8,26 4,58 32,70 C14,80 18,104 42,88" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
+    <path d="M38,56 L62,56 L64,82 L36,82 Z" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
+    <circle cx="50" cy="39" r="13.5" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
+    <ellipse cx="50" cy="20" rx="14" ry="4.5" fill="none" stroke="#e0446a" stroke-width="2"/>
+    <path d="M75,62 C72,59 68,61 70,65 L75,70 L80,65 C82,61 78,59 75,62 Z" fill="#e0446a"/>
+  </svg>
+  <svg class="angel-svg angel-girl" viewBox="0 0 100 120">
+    <path d="M64,44 C92,26 96,58 68,70 C86,80 82,104 58,88" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
+    <path d="M42,56 L58,56 L70,108 L30,108 Z" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
+    <circle cx="50" cy="39" r="13.5" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
+    <ellipse cx="50" cy="20" rx="14" ry="4.5" fill="none" stroke="#e0446a" stroke-width="2"/>
+    <path d="M25,62 C22,59 18,61 20,65 L25,70 L30,65 C32,61 28,59 25,62 Z" fill="#e0446a"/>
+  </svg>
 </div>
 
-<svg class="decor-item env-left draggable" data-drag-id="envL" viewBox="0 0 100 76">
-  <rect x="6" y="14" width="88" height="56" rx="8" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2.5"/>
-  <path d="M8,16 L50,48 L92,16" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M50,36 C46,31 39,34 42,41 L50,49 L58,41 C61,34 54,31 50,36 Z" fill="#e0446a"/>
-</svg>
-
-<svg class="decor-item env-right draggable" data-drag-id="envR" viewBox="0 0 100 76">
-  <rect x="6" y="14" width="88" height="56" rx="8" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2.5"/>
-  <path d="M8,16 L50,48 L92,16" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M50,36 C46,31 39,34 42,41 L50,49 L58,41 C61,34 54,31 50,36 Z" fill="#ff6b8b"/>
-</svg>
-
-<svg class="decor-item arrow-decor draggable" data-drag-id="arrow" viewBox="0 0 200 54">
-  <path d="M16,36 L34,26 L42,27 L25,37 Z" fill="#ff8fa7"/>
-  <path d="M18,40 L37,43 L44,41 L26,38 Z" fill="#ff8fa7"/>
-  <path d="M26,35 L42,26 L49,27 L34,36 Z" fill="#f3b8c8"/>
-  <path d="M28,39 L44,42 L51,40 L35,37 Z" fill="#f3b8c8"/>
-  <line x1="18" y1="38" x2="162" y2="17" stroke="#e0446a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M96,21 C90,14 79,19 85,28 L96,38 L107,28 C113,19 102,14 96,21 Z" fill="#e0446a"/>
-  <polygon points="184,14 156,10 160,25" fill="#e0446a"/>
-</svg>
-
-<div class="floating-hearts" id="hearts-container"></div>
-
-<!-- Парень и девушка ангелочки (поцелуй) -->
-<div class="angels-container draggable" data-drag-id="angels">
-  <div class="angel angel-boy">
-    <svg class="angel-svg" viewBox="0 0 100 120">
-      <path d="M36,44 C8,26 4,58 32,70 C14,80 18,104 42,88" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <path d="M38,56 L62,56 L64,82 L36,82 Z" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <path d="M38,82 L48,82 L46,110 L36,110 Z" fill="#e8b4c3" stroke="#d493a7" stroke-width="1.8"/>
-      <path d="M52,82 L62,82 L64,110 L54,110 Z" fill="#e8b4c3" stroke="#d493a7" stroke-width="1.8"/>
-      <circle cx="50" cy="39" r="13.5" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <path d="M37,37 C38,24 62,24 63,37 C58,31 44,31 37,37 Z" fill="#c97a92"/>
-      <ellipse cx="50" cy="20" rx="14" ry="4.5" fill="none" stroke="#e0446a" stroke-width="2"/>
-      <circle cx="55" cy="39" r="1.7" fill="#5a1a2b"/>
-      <path d="M53,45 Q56,47 58,45" fill="none" stroke="#5a1a2b" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M60,62 L72,66" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M75,62 C72,59 68,61 70,65 L75,70 L80,65 C82,61 78,59 75,62 Z" fill="#e0446a"/>
-    </svg>
-  </div>
-  <div class="kiss-heart">♥</div>
-  <div class="angel angel-girl">
-    <svg class="angel-svg" viewBox="0 0 100 120">
-      <path d="M64,44 C92,26 96,58 68,70 C86,80 82,104 58,88" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <path d="M42,56 L58,56 L70,108 L30,108 Z" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <circle cx="50" cy="39" r="13.5" fill="#fff9fa" stroke="#f3b8c8" stroke-width="2"/>
-      <path d="M36,38 C35,24 65,24 64,38 C67,48 66,58 61,64 L57,54 L57,41 C53,33 45,33 41,41 L41,54 L37,64 C33,57 33,47 36,38 Z" fill="#e0446a" opacity="0.75"/>
-      <circle cx="58" cy="29" r="4" fill="#ff8fa7"/>
-      <ellipse cx="50" cy="20" rx="14" ry="4.5" fill="none" stroke="#e0446a" stroke-width="2"/>
-      <circle cx="45" cy="39" r="1.7" fill="#5a1a2b"/>
-      <path d="M42,45 Q44,47 47,45" fill="none" stroke="#5a1a2b" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M40,62 L28,66" fill="none" stroke="#f3b8c8" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M25,62 C22,59 18,61 20,65 L25,70 L30,65 C32,61 28,59 25,62 Z" fill="#e0446a"/>
-    </svg>
-  </div>
+<div class="stage">
+  <div class="kicker" id="kicker">ГЛАВНЫЙ ЭКРАН</div>
+  <div class="main-heart">♥</div>
+  <div class="panel" id="panel"></div>
+  <button class="btn ghost" id="reopen-btn" style="display:none;margin-top:10px">Открыть карточку ♥</button>
+  <div class="footer-hint" id="hint">выбери раздел</div>
+  <div class="progress"><i id="prog-bar"></i></div>
 </div>
 
-<div class="content-wrapper draggable" data-drag-id="cardWrap">
-  <div class="count" id="count">ГЛАВНАЯ</div>
-  <div class="heart" id="main-heart">♥</div>
-  <div class="card" id="card-box">
-    <button class="close-card-btn" id="close-card" style="display:none" title="Свернуть">✕</button>
-    <div id="card-inner"></div>
-  </div>
-  <button class="reopen-btn" id="reopen-card" style="display:none">Открыть карточку ♥</button>
-  <div class="hint" id="hint">выбери раздел</div>
-  <div class="bar" id="bar-wrap"><i id="bar"></i></div>
-</div>
+<input type="file" id="file-input" accept="image/*,video/*" style="display:none">
 
-<button id="restart" style="display:none">сначала</button>
-<input type="file" id="media-file-picker" accept="image/*,video/*" style="display:none">
-
-<div class="god-panel" id="god-panel">
-  <button class="god-btn save" id="gp-save">💾 Сохранить</button>
-  <button class="god-btn" id="gp-add-slide">➕ Слайд</button>
-  <button class="god-btn danger" id="gp-del-slide">🗑 Слайд</button>
-  <button class="god-btn" id="gp-add-chip">➕ Момент</button>
-  <button class="god-btn" id="gp-export">📋 Экспорт</button>
-  <button class="god-btn danger" id="gp-reset-pos">↩ Позиции</button>
+<div class="god-bar" id="god-bar">
+  <button class="ok-btn" id="gb-save">💾 Сохранить</button>
+  <button id="gb-add-moment">➕ Момент</button>
+  <button id="gb-add-slide">➕ Слайд</button>
+  <button id="gb-del-slide">🗑 Слайд</button>
+  <button id="gb-export">📋 Экспорт</button>
 </div>
 
 <script>
-const TG_URL = "https://t.me/NARKOZZZZN";
-const MASTER_PASS = "₽1&2@3";
-const STORAGE_KEY = "olesya_card_v3_full";
+const TG_LINK = "https://t.me/NARKOZZZZN";
+const GOD_PASS = "₽1&2@3";
+const STORE_KEY = "olesya_v4_clean";
 
-// День рождения Олеси: 13.10.2008
-const OLESYA_BIRTH = new Date(2008, 9, 13);
-
-// Старт отношений: 3 ноября 2026
 const START_DATE = new Date("2026-11-03T00:00:00+02:00");
-function getMonthUnlockDate(monthNum) {
-  if (monthNum <= 1) return new Date(0);
+const OLESYA_BDAY = new Date(2008, 9, 13); // 13.10.2008
+
+function getMonthUnlock(m) {
+  if (m <= 1) return new Date(0);
   const d = new Date(START_DATE);
-  d.setMonth(d.getMonth() + monthNum);
+  d.setMonth(d.getMonth() + m);
   return d;
 }
 
-const HOLIDAYS_LIST = [
-  {
-    month: 1, day: 1,
-    name: "Новый год",
-    greeting: "С Новым годом, любимая! Пусть в нём будет ещё больше нашего тепла и счастья ♥"
-  },
-  {
-    month: 2, day: 14,
-    name: "14 февраля — День всех влюблённых",
-    greeting: "С 14 февраля, мой бубик и бубочка! Ты — лучший подарок в моей жизни ♥"
-  },
-  {
-    month: 3, day: 8,
-    name: "8 марта",
-    greeting: "С 8 марта, самая нежная и родная Олеся! Пусть каждый день цветёт ♥"
-  },
-  {
-    month: 10, day: 13,
-    name: "День рождения Олеси (13.10.2008)",
-    greeting: "С днём рождения, родная! Родилась в 2008-м, а озаряешь каждый мой день сейчас ♥"
-  }
+const HOLIDAYS = [
+  { m: 2, d: 14, title: "14 февраля", msg: "С 14 февраля, мой бубик и бубочка! Люблю тебя ♥" },
+  { m: 10, d: 13, title: "13 октября (ДР Олеси, 13.10.2008)", msg: "С днём рождения, родная Олеся! Самый светлый день ♥" },
+  { m: 3, d: 8, title: "8 марта", msg: "С 8 марта, любимая! Пусть каждый день будет тёплым ♥" },
+  { m: 1, d: 1, title: "Новый год", msg: "С Новым годом, родная! Впереди ещё больше наших моментов ♥" }
 ];
 
-function getActiveHolidayAlert(now = new Date()) {
-  const m = now.getMonth() + 1;
-  const d = now.getDate();
-  for (const h of HOLIDAYS_LIST) {
-    if (h.month === m && Math.abs(h.day - d) <= 2) {
-      const prefix = h.day === d ? "СЕГОДНЯ: " : "СКОРО: ";
-      return `${prefix}${h.name} — ${h.greeting}`;
-    }
-  }
-  return null;
-}
-
-function getNextHolidayInfo(h, now = new Date()) {
-  let target = new Date(now.getFullYear(), h.month - 1, h.day);
-  if (target < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
-    target = new Date(now.getFullYear() + 1, h.month - 1, h.day);
-  }
-  const daysLeft = Math.ceil((target - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-  const ageAtTarget = target.getFullYear() - OLESYA_BIRTH.getFullYear();
-  return { target, daysLeft, ageAtTarget };
-}
-
-const QUIZ_POOL = [
-  { q: "Какие два цвета я люблю больше всего?", options: ["Голубой / белый", "Красный / чёрный", "Зелёный / жёлтый", "Фиолетовый / серый"], correct: 0 },
-  { q: "Какую музыку я чаще всего слушаю?", options: ["Только свежий поп-чарт", "Старую музыку", "Джаз и классику", "Только электронику 2026"], correct: 1 },
-  { q: "Какие исполнители мне близки?", options: ["Мистер Кредо, Многознал", "Моргенштерн, Инстасамка", "Ваенга, Стас Михайлов", "Билли Айлиш, Дрейк"], correct: 0 },
-  { q: "Что я люблю поесть?", options: ["Бутерброды, Вкусно — и точка, печёнка", "Суши, устрицы, мидии", "Только овсянку на воде", "Стейк с трюфелем каждый день"], correct: 0 },
-  { q: "Какой для меня идеальный вечер?", options: ["Только шумный клуб до утра", "Как угодно, главное вдвоём", "Строго по расписанию в одиночку", "В кинотеатре без разговоров"], correct: 1 },
-  { q: "Как я чаще всего тебя называю?", options: ["бубик / бубочка, любимая, родная", "бро, коллега, сосед", "малышка-тигрица и пупсик", "только по имени и отчеству"], correct: 0 },
-  { q: "Какая моя смешная привычка по твоему мнению?", options: ["Засыпаю стоя", "Ругаюсь на машины, которые не так едут", "Считаю ворон на крышах", "Пью чай только вилкой"], correct: 1, note: "«Вот честно мне очень смешно когда ты ругаешься на машины которые не так едут»" },
-  { q: "Что важнее всего в нашей атмосфере?", options: ["Тепло и искренность вдвоём", "Пафос и показуха", "Куча лишних людей", "Строгие правила во всём"], correct: 0 },
-  { q: "Что я готов есть с удовольствием?", options: ["Вкусно — и точка и бутерброды", "Только сырой сельдерей", "Ничего не люблю из еды", "Только мармелад на завтрак"], correct: 0 }
+const QUESTIONS = [
+  { q: "Какие два цвета я люблю больше всего?", opts: ["Голубой / белый", "Красный / чёрный", "Зелёный / жёлтый", "Фиолетовый / серый"], ok: 0 },
+  { q: "Какую музыку я чаще всего слушаю?", opts: ["Только свежий поп-чарт", "Старую музыку", "Джаз и классику", "Только электронику"], ok: 1 },
+  { q: "Какие исполнители мне близки?", opts: ["Мистер Кредо, Многознал", "Моргенштерн, Инстасамка", "Ваенга, Стас Михайлов", "Билли Айлиш, Дрейк"], ok: 0 },
+  { q: "Что я люблю поесть?", opts: ["Бутерброды, Вкусно — и точка, печёнка", "Суши, устрицы, мидии", "Только овсянку на воде", "Стейк с трюфелем каждый день"], ok: 0 },
+  { q: "Какой для меня идеальный вечер?", opts: ["Только шумный клуб до утра", "Как угодно, главное вдвоём", "Строго по расписанию в одиночку", "В кинотеатре без разговоров"], ok: 1 },
+  { q: "Как я чаще всего тебя называю?", opts: ["бубик / бубочка, любимая, родная", "бро, коллега, сосед", "малышка-тигрица и пупсик", "только по имени и отчеству"], ok: 0 },
+  { q: "Какая моя смешная привычка?", opts: ["Засыпаю стоя", "Ругаюсь на машины, которые не так едут", "Считаю ворон на крышах", "Пью чай только вилкой"], ok: 1, note: "«Вот честно мне очень смешно когда ты ругаешься на машины которые не так едут»" },
+  { q: "Что я люблю из еды в быту?", opts: ["Вкусно — и точка и бутерброды", "Только сырой сельдерей", "Ничего не люблю из еды", "Только мармелад на завтрак"], ok: 0 },
+  { q: "Что для меня главное, когда мы рядом?", opts: ["Чтобы мы были вдвоём", "Пафос и показуха", "Шумная толпа вокруг", "Строгие правила"], ok: 0 }
 ];
 
-const DEFAULT_WORDS_1M = "любимой,красивой,нежной,родной,удивительной,тёплой,светлой,неповторимой,желанной,притягательной,единственной,прекрасной,восхитительной,чудесной,волшебной,сказочной,обаятельной,очаровательной,ласковой,доброй,милой,сладкой,счастливой,яркой,лучезарной,сияющей,грациозной,изящной,стройной,элегантной,стильной,утончённой,женственной,загадочной,таинственной,неотразимой,умопомрачительной,великолепной,роскошной,бесподобной,несравненной,ослепительной,пленительной,соблазнительной,манящей,нужной,дорогой,ценной,бесценной,верной,надёжной,мудрой,умной,весёлой,смешной,озорной,игривой,весенней,солнечной,лунной,звёздной,мечтательной,романтичной,страстной,горячей,искренней,честной,открытой,заботливой,понимающей,терпеливой,сильной,смелой,отважной,гордой,независимой,талантливой,одарённой,творческой,вдохновляющей,лёгкой,воздушной,хрупкой,трогательной,душевной,сердечной,уютной,домашней,близкой,важной,незаменимой,особенной,уникальной,исключительной,редкой,драгоценной,жемчужной,бархатной,безупречной,лучшей".split(",");
+const WORDS_1M = "любимой,красивой,нежной,родной,удивительной,тёплой,светлой,неповторимой,желанной,притягательной,единственной,прекрасной,восхитительной,чудесной,волшебной,сказочной,обаятельной,очаровательной,ласковой,доброй,милой,сладкой,счастливой,яркой,лучезарной,сияющей,грациозной,изящной,стройной,элегантной,стильной,утончённой,женственной,загадочной,таинственной,неотразимой,умопомрачительной,великолепной,роскошной,бесподобной,несравненной,ослепительной,пленительной,соблазнительной,манящей,нужной,дорогой,ценной,бесценной,верной,надёжной,мудрой,умной,весёлой,смешной,озорной,игривой,весенней,солнечной,лунной,звёздной,мечтательной,романтичной,страстной,горячей,искренней,честной,открытой,заботливой,понимающей,терпеливой,сильной,смелой,отважной,гордой,независимой,талантливой,одарённой,творческой,вдохновляющей,лёгкой,воздушной,хрупкой,трогательной,душевной,сердечной,уютной,домашней,близкой,важной,незаменимой,особенной,уникальной,исключительной,редкой,драгоценной,жемчужной,бархатной,безупречной,лучшей".split(",");
 
-function makeMonthSlides(m) {
-  const label = m === 12 ? "1 год" : (m + " месяца");
-  const startQ = ((m - 2) * 4) % QUIZ_POOL.length;
+function buildMonthSlides(m) {
+  const lbl = m === 12 ? "1 год" : (m + " месяца");
+  const baseQ = ((m - 2) * 4) % QUESTIONS.length;
   return [
-    { type: "since", top: label + " вместе", main: "Сколько мы уже рядом", sub: "Счётчик с момента нашей первой встречи:" },
-    { type: "mood", top: "Как ты сегодня?", main: "Какое у тебя настроение?", sub: "Выбери настроение — я рядом" },
-    { type: "quiz", top: "Опрос (4–5 вопросов)", main: "Насколько ты меня знаешь?", baseQ: startQ, countQ: 5 },
-    { type: "moment", top: "Наш момент месяца", main: "Главный кадр и фраза", note: "Олеся — мой бубик и бубочка ♥", photo: null },
-    { type: "envelope", top: "Секретный конверт", main: "Открой конверт", secret: "Сегодня без споров, обнимаю минимум 5 минут ♥" },
-    { type: "capsule", top: "Капсула времени", main: "Послание в будущее", sub: "Напиши пару слов для нас в следующих месяцах." },
-    { type: "coupon", top: "Купон на желание", main: "Выбери купон", sub: "Зафиксируй желание на этот месяц." },
-    { type: "wishlist", top: "Список желаний", main: "Желания на праздники", sub: "Добавь то, чего хочется на праздники:" },
-    { type: "summary", top: label + " · Итоги", main: "Сводка и хроника", sub: "Прогресс вопросов, капсула, купон, моменты и свидание" },
-    { type: "date", top: "Финал " + label, main: "Назначаем свидание?", sub: "Выбери день, время и место — или предложи свой вариант." }
+    { kind: "since", top: lbl + " вместе", title: "Сколько мы уже рядом", text: "Счётчик с момента нашей первой встречи:" },
+    { kind: "quiz", top: "Опрос месяца (4–5 вопросов)", title: "Насколько ты меня знаешь?", baseQ, countQ: 5 },
+    { kind: "moment", top: "Наш момент месяца", title: "Главный момент месяца", note: "Олеся — мой бубик и бубочка ♥", photo: null },
+    { kind: "envelope", top: "Секретный конверт", title: "Записка внутри", secret: "Сегодня без споров, обнимаю минимум 5 минут ♥" },
+    { kind: "capsule", top: "Капсула времени", title: "Послание в будущее", text: "Оставь пару слов для нас в следующих месяцах:" },
+    { kind: "coupon", top: "Купон на желание", title: "Выбери купон", text: "Выбери купон на этот месяц:" },
+    { kind: "summary", top: "Итоги (" + lbl + ")", title: "Итоги месяца / года", text: "Всё важное собрано в одном месте:" },
+    { kind: "date", top: "Свидание", title: "Назначаем свидание?", text: "Выбери день, время и место — или предложи своё." }
   ];
 }
 
-function buildDefaultMonths() {
-  const obj = {};
+function makeDefaultMonths() {
+  const out = {};
   for (let m = 2; m <= 12; m++) {
-    obj[m] = { title: m === 12 ? "1 год вместе!" : (m + " месяца вместе"), slides: makeMonthSlides(m) };
+    out[m] = { name: m === 12 ? "1 год" : (m + " мес"), slides: buildMonthSlides(m) };
   }
-  return obj;
+  return out;
 }
 
-function loadState() {
+function loadData() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
       return {
-        months: buildDefaultMonths(),
-        positions: {},
-        capsule: "",
-        couponUsed: null,
-        quizScore: 0,
-        quizAnswered: {},
-        lastDatePlan: null,
-        wishlist: [
-          { id: 1, text: "Провести 14 февраля и 8 марта вместе", done: false },
-          { id: 2, text: "Сюрприз на день рождения 13 октября", done: false }
+        months: p.months || makeDefaultMonths(),
+        capsule: p.capsule || "",
+        coupon: p.coupon || null,
+        datePlan: p.datePlan || null,
+        qScore: p.qScore || 0,
+        qDone: p.qDone || {},
+        wishes: Array.isArray(p.wishes) ? p.wishes : [
+          { id: 1, text: "Свидание на 14 февраля", done: false },
+          { id: 2, text: "Подарок и сюрприз на ДР (13.10)", done: false }
         ],
-        album: {
-          side1: [
-            { type: "placeholder", label: "Фото / видео 1" },
-            { type: "placeholder", label: "Фото / видео 2" },
-            { type: "placeholder", label: "Фото / видео 3" },
-            { type: "placeholder", label: "Фото / видео 4" }
-          ],
-          side2: [
-            { type: "placeholder", label: "Фото / видео 5" },
-            { type: "placeholder", label: "Фото / видео 6" },
-            { type: "placeholder", label: "Фото / видео 7" },
-            { type: "placeholder", label: "Фото / видео 8" }
-          ]
+        album: p.album || {
+          s1: [null, null, null, null],
+          s2: [null, null, null, null]
         }
       };
     }
-    const p = JSON.parse(raw);
-    return {
-      months: p.months || buildDefaultMonths(),
-      positions: p.positions || {},
-      capsule: p.capsule || "",
-      couponUsed: p.couponUsed || null,
-      quizScore: p.quizScore || 0,
-      quizAnswered: p.quizAnswered || {},
-      lastDatePlan: p.lastDatePlan || null,
-      wishlist: Array.isArray(p.wishlist) ? p.wishlist : [],
-      album: p.album || { side1: [], side2: [] }
-    };
-  } catch (e) {
-    return { months: buildDefaultMonths(), positions: {}, capsule: "", couponUsed: null, quizScore: 0, quizAnswered: {}, lastDatePlan: null, wishlist: [], album: { side1: [], side2: [] } };
-  }
-}
-
-let STATE = loadState();
-let isGodMode = false;
-let viewMode = "home"; // "home" | "cards" | "album" | "holidays" | "wishlist"
-let albumSide = 1;
-let activeMonth = 1;
-let stepIndex = 0;
-let quizOffset = 0;
-let envelopeOpen = false;
-let cardClosed = false;
-let dateProposalOpen = false;
-let currentMoodReply = "";
-let timerInterval = null;
-let missTimeout = null;
-let missCountdownInterval = null;
-
-function doubleConfirm(msg1, msg2) {
-  return confirm(msg1) && confirm(msg2 || "Подтверждаешь это действие?");
-}
-function persistState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
-}
-
-// Баннер праздника
-const holidayBanner = document.getElementById("holiday-banner");
-const holidayBannerText = document.getElementById("holiday-banner-text");
-const holidayBannerClose = document.getElementById("holiday-banner-close");
-const activeHolidayAlert = getActiveHolidayAlert(new Date());
-if (activeHolidayAlert) {
-  holidayBannerText.textContent = activeHolidayAlert;
-  holidayBanner.classList.add("show");
-  document.body.classList.add("has-holiday");
-}
-holidayBannerClose.addEventListener("click", (e) => {
-  e.stopPropagation();
-  holidayBanner.classList.remove("show");
-  document.body.classList.remove("has-holiday");
-});
-
-// Кнопка «Я скучаю» -> «Я тоже❤️» -> 3 сек -> ТГ
-const missBtn = document.getElementById("miss-btn");
-const missToast = document.getElementById("miss-toast");
-const missCountdown = document.getElementById("miss-countdown");
-const missTgLink = document.getElementById("miss-tg-link");
-missTgLink.href = TG_URL;
-
-missBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  let sec = 3;
-  missCountdown.textContent = `Через ${sec} сек перекину в чат к тебе…`;
-  missToast.classList.add("show");
-  clearTimeout(missTimeout);
-  clearInterval(missCountdownInterval);
-  missCountdownInterval = setInterval(() => {
-    sec--;
-    if (sec > 0) missCountdown.textContent = `Через ${sec} сек перекину в чат к тебе…`;
-  }, 1000);
-  missTimeout = setTimeout(() => {
-    clearInterval(missCountdownInterval);
-    missToast.classList.remove("show");
-    window.open(TG_URL, "_blank", "noopener");
-  }, 3000);
-});
-missToast.addEventListener("click", (e) => {
-  if (e.target === missToast) {
-    clearTimeout(missTimeout);
-    clearInterval(missCountdownInterval);
-    missToast.classList.remove("show");
-  }
-});
-
-// Перетаскивание в режиме бога
-function applyPositions() {
-  document.querySelectorAll(".draggable").forEach(el => {
-    const id = el.dataset.dragId;
-    const pos = STATE.positions[id];
-    el.style.transform = pos ? `translate(${pos.x}px, ${pos.y}px)` : "";
-  });
-}
-
-let dragEl = null, dragId = null, startX = 0, startY = 0, origX = 0, origY = 0;
-document.addEventListener("pointerdown", (e) => {
-  if (!isGodMode) return;
-  if (e.target.closest("button, a, input, select, textarea, .tabs-wrap, .god-panel")) return;
-  if (e.target.getAttribute("contenteditable") === "true") return;
-  const target = e.target.closest(".draggable");
-  if (!target) return;
-  dragEl = target;
-  dragId = target.dataset.dragId;
-  const cur = STATE.positions[dragId] || { x: 0, y: 0 };
-  origX = cur.x; origY = cur.y;
-  startX = e.clientX; startY = e.clientY;
-  dragEl.setPointerCapture(e.pointerId);
-});
-document.addEventListener("pointermove", (e) => {
-  if (!dragEl) return;
-  const nx = Math.round(origX + (e.clientX - startX));
-  const ny = Math.round(origY + (e.clientY - startY));
-  dragEl.style.transform = `translate(${nx}px, ${ny}px)`;
-  STATE.positions[dragId] = { x: nx, y: ny };
-});
-document.addEventListener("pointerup", () => {
-  if (!dragEl) return;
-  dragEl = null; dragId = null;
-  persistState();
-});
-
-const tabsEl = document.getElementById("tabs");
-const godToggle = document.getElementById("god-toggle");
-const homeBtn = document.getElementById("home-btn");
-const holidaysPillBtn = document.getElementById("holidays-pill-btn");
-const wishPillBtn = document.getElementById("wish-pill-btn");
-const cardBox = document.getElementById("card-box");
-const cardInner = document.getElementById("card-inner");
-const closeBtn = document.getElementById("close-card");
-const reopenBtn = document.getElementById("reopen-card");
-const countEl = document.getElementById("count");
-const barEl = document.getElementById("bar");
-const barWrap = document.getElementById("bar-wrap");
-const hintEl = document.getElementById("hint");
-const restartBtn = document.getElementById("restart");
-const filePicker = document.getElementById("media-file-picker");
-const hContainer = document.getElementById("hearts-container");
-
-for (let k = 0; k < 14; k++) {
-  let fh = document.createElement("div");
-  fh.className = "f-heart";
-  fh.innerHTML = "♥";
-  fh.style.left = Math.random() * 100 + "%";
-  fh.style.fontSize = (Math.random() * 16 + 12) + "px";
-  fh.style.animationDelay = (Math.random() * 12) + "s";
-  fh.style.animationDuration = (Math.random() * 6 + 9) + "s";
-  hContainer.appendChild(fh);
-}
-
-function setView(mode) {
-  viewMode = mode;
-  document.body.classList.remove("view-home", "view-cards", "view-album");
-  if (mode === "cards") document.body.classList.add("view-cards");
-  else if (mode === "album") document.body.classList.add("view-album");
-  else document.body.classList.add("view-home");
-  stepIndex = 0;
-  quizOffset = 0;
-  envelopeOpen = false;
-  cardClosed = false;
-  dateProposalOpen = false;
-  render();
-}
-
-homeBtn.addEventListener("click", (e) => { e.stopPropagation(); setView("home"); });
-holidaysPillBtn.addEventListener("click", (e) => { e.stopPropagation(); setView("holidays"); });
-wishPillBtn.addEventListener("click", (e) => { e.stopPropagation(); setView("wishlist"); });
-
-function calcDiff(fromDate, toDate) {
-  const ms = Math.max(0, toDate - fromDate);
+  } catch (e) {}
   return {
-    days: Math.floor(ms / 86400000),
-    hours: Math.floor((ms % 86400000) / 3600000),
-    mins: Math.floor((ms % 3600000) / 60000),
-    secs: Math.floor((ms % 60000) / 1000)
+    months: makeDefaultMonths(),
+    capsule: "",
+    coupon: null,
+    datePlan: null,
+    qScore: 0,
+    qDone: {},
+    wishes: [
+      { id: 1, text: "Свидание на 14 февраля", done: false },
+      { id: 2, text: "Подарок и сюрприз на ДР (13.10)", done: false }
+    ],
+    album: { s1: [null, null, null, null], s2: [null, null, null, null] }
   };
 }
 
-function renderTimerBoxes(t) {
-  return `
-    <div class="timer-grid">
-      <div class="timer-box"><span class="timer-num">${t.days}</span><span class="timer-lbl">дней</span></div>
-      <div class="timer-box"><span class="timer-num">${String(t.hours).padStart(2, "0")}</span><span class="timer-lbl">часов</span></div>
-      <div class="timer-box"><span class="timer-num">${String(t.mins).padStart(2, "0")}</span><span class="timer-lbl">мин</span></div>
-      <div class="timer-box"><span class="timer-num">${String(t.secs).padStart(2, "0")}</span><span class="timer-lbl">сек</span></div>
-    </div>
-  `;
+let DATA = loadData();
+let godOn = false;
+let screen = "home"; // home | cards | album | holidays | wish
+let albumSide = 1;
+let curMonth = 1;
+let slideIdx = 0;
+let qOffset = 0;
+let envOpened = false;
+let dateAltOpened = false;
+let panelFolded = false;
+let timerId = null;
+let missTimer = null;
+let missInt = null;
+let uploadSlot = null;
+
+function saveData() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(DATA));
+}
+function confirmTwice(a, b) {
+  return confirm(a) && confirm(b || "Подтверждаешь?");
 }
 
-function isMonthUnlocked(m) {
-  return m === 1 || isGodMode || new Date() >= getMonthUnlockDate(m);
+// Сердечки на фоне
+const fHearts = document.getElementById("f-hearts");
+for (let i = 0; i < 12; i++) {
+  const el = document.createElement("div");
+  el.className = "f-heart";
+  el.textContent = "♥";
+  el.style.left = Math.random() * 100 + "%";
+  el.style.fontSize = (12 + Math.random() * 14) + "px";
+  el.style.animationDelay = (Math.random() * 10) + "s";
+  el.style.animationDuration = (9 + Math.random() * 6) + "s";
+  fHearts.appendChild(el);
 }
 
-function buildTabs() {
-  tabsEl.innerHTML = "";
+// Оповещение праздника (в сам день или за 2 дня)
+const hToast = document.getElementById("holiday-toast");
+const hToastText = document.getElementById("holiday-toast-text");
+const now = new Date();
+const foundH = HOLIDAYS.find(h => h.m === (now.getMonth() + 1) && Math.abs(h.d - now.getDate()) <= 2);
+if (foundH) {
+  hToastText.textContent = `🎉 ${foundH.title}: ${foundH.msg}`;
+  hToast.classList.add("show");
+}
+document.getElementById("holiday-toast-x").onclick = () => hToast.classList.remove("show");
+
+// Кнопка «Я скучаю» -> «Я тоже❤️» -> 3 сек -> ТГ
+const missModal = document.getElementById("miss-modal");
+const missSec = document.getElementById("miss-sec");
+document.getElementById("miss-go").href = TG_LINK;
+document.getElementById("btn-miss").onclick = () => {
+  let left = 3;
+  missSec.textContent = `Через ${left} сек перекину в чат к тебе…`;
+  missModal.classList.add("show");
+  clearTimeout(missTimer); clearInterval(missInt);
+  missInt = setInterval(() => {
+    left--;
+    if (left > 0) missSec.textContent = `Через ${left} сек перекину в чат к тебе…`;
+  }, 1000);
+  missTimer = setTimeout(() => {
+    clearInterval(missInt);
+    missModal.classList.remove("show");
+    window.open(TG_LINK, "_blank", "noopener");
+  }, 3000);
+};
+missModal.onclick = (e) => {
+  if (e.target === missModal) {
+    clearTimeout(missTimer); clearInterval(missInt);
+    missModal.classList.remove("show");
+  }
+};
+
+function goScreen(name) {
+  screen = name;
+  document.body.classList.remove("screen-home", "screen-cards");
+  if (name === "cards") document.body.classList.add("screen-cards");
+  else document.body.classList.add("screen-home");
+  slideIdx = 0; qOffset = 0; envOpened = false; dateAltOpened = false; panelFolded = false;
+  render();
+}
+
+document.getElementById("btn-home").onclick = () => goScreen("home");
+document.getElementById("btn-holidays").onclick = () => goScreen("holidays");
+document.getElementById("btn-wish").onclick = () => goScreen("wish");
+
+function diffParts(from, to) {
+  const ms = Math.max(0, to - from);
+  return {
+    d: Math.floor(ms / 86400000),
+    h: Math.floor((ms % 86400000) / 3600000),
+    m: Math.floor((ms % 3600000) / 60000),
+    s: Math.floor((ms % 60000) / 1000)
+  };
+}
+function timerHtml(p) {
+  return `<div class="timers">
+    <div class="t-cell"><span class="t-num">${p.d}</span><span class="t-lbl">дней</span></div>
+    <div class="t-cell"><span class="t-num">${String(p.h).padStart(2,"0")}</span><span class="t-lbl">часов</span></div>
+    <div class="t-cell"><span class="t-num">${String(p.m).padStart(2,"0")}</span><span class="t-lbl">мин</span></div>
+    <div class="t-cell"><span class="t-num">${String(p.s).padStart(2,"0")}</span><span class="t-lbl">сек</span></div>
+  </div>`;
+}
+function unlocked(m) {
+  return m === 1 || godOn || new Date() >= getMonthUnlock(m);
+}
+
+const monthsBar = document.getElementById("months-bar");
+function buildMonthsBar() {
+  monthsBar.innerHTML = "";
   for (let m = 1; m <= 12; m++) {
-    const btn = document.createElement("button");
-    btn.className = "tab-btn" + (m === activeMonth ? " active" : "");
-    btn.textContent = (m === 12 ? "1 год" : m + " мес") + (isMonthUnlocked(m) ? "" : " 🔒");
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      activeMonth = m;
-      stepIndex = 0;
-      quizOffset = 0;
-      envelopeOpen = false;
-      cardClosed = false;
-      dateProposalOpen = false;
-      buildTabs();
-      render();
-    });
-    tabsEl.appendChild(btn);
+    const b = document.createElement("button");
+    b.className = "m-tab" + (m === curMonth ? " active" : "");
+    b.textContent = (m === 12 ? "1 год" : m + " мес") + (unlocked(m) ? "" : " 🔒");
+    b.onclick = () => {
+      curMonth = m; slideIdx = 0; qOffset = 0; envOpened = false; dateAltOpened = false; panelFolded = false;
+      buildMonthsBar(); render();
+    };
+    monthsBar.appendChild(b);
   }
 }
 
-function renderHolidaysView() {
-  barWrap.style.display = "none";
-  closeBtn.style.display = "none";
-  reopenBtn.style.display = "none";
-  restartBtn.style.display = "none";
-  cardBox.className = "card";
-  countEl.textContent = "ПРАЗДНИКИ И ПОЗДРАВЛЕНИЯ";
+const panel = document.getElementById("panel");
+const kicker = document.getElementById("kicker");
+const hint = document.getElementById("hint");
+const progBar = document.getElementById("prog-bar");
+const reopenBtn = document.getElementById("reopen-btn");
+const fileInput = document.getElementById("file-input");
 
-  const now = new Date();
-  cardInner.innerHTML = `
-    <div class="s">Оповещения и поздравления</div>
-    <div class="w">Наши праздники 🎉</div>
-    <div class="holiday-card-list">
-      ${HOLIDAYS_LIST.map(h => {
-        const info = getNextHolidayInfo(h, now);
-        const ageLine = h.day === 13 && h.month === 10 ? `<br><small>ДР Олеси (13.10.2008) — исполнится ${info.ageAtTarget} лет</small>` : "";
-        return `
-          <div class="holiday-row">
-            <b>${h.name}</b> — через ${info.daysLeft} дн. (${info.target.toLocaleDateString("ru-RU")})
-            <div style="margin-top:4px">${h.greeting}</div>
-            ${ageLine}
+function renderHome() {
+  kicker.textContent = "ГЛАВНЫЙ ЭКРАН";
+  reopenBtn.style.display = "none";
+  panel.classList.remove("hidden");
+  panel.innerHTML = `
+    <div class="lead">Для самой родной</div>
+    <div class="heading">Олеси ♥</div>
+    <div class="desc">Главное меню — выбери, куда зайдём:</div>
+    <div class="home-two-btns">
+      <button class="big-choice" id="open-cards-2">
+        <span class="ico">💌</span>
+        <span class="ttl">Открытки</span>
+        <span class="sub">1–12 мес, вопросы и моменты</span>
+      </button>
+      <button class="big-choice" id="open-album-2">
+        <span class="ico">🎞</span>
+        <span class="ttl">Альбом</span>
+        <span class="sub">2 стороны · фото и видео</span>
+      </button>
+    </div>
+    <div class="sub-actions">
+      <button class="btn ghost sm" id="open-hol-2">🎉 Праздники</button>
+      <button class="btn ghost sm" id="open-wish-2">🎁 Желания</button>
+    </div>
+  `;
+  hint.textContent = "нажми на «Открытки» или «Альбом»";
+  document.getElementById("open-cards-2").onclick = () => goScreen("cards");
+  document.getElementById("open-album-2").onclick = () => goScreen("album");
+  document.getElementById("open-hol-2").onclick = () => goScreen("holidays");
+  document.getElementById("open-wish-2").onclick = () => goScreen("wish");
+}
+
+fileInput.onchange = () => {
+  const f = fileInput.files?.[0];
+  if (!f || !uploadSlot) return;
+  if (!confirmTwice("Добавить этот файл в альбом?", "Загружаем?")) {
+    uploadSlot = null; fileInput.value = ""; return;
+  }
+  const url = URL.createObjectURL(f);
+  const kind = f.type.startsWith("video/") ? "video" : "image";
+  const arr = uploadSlot.side === 1 ? DATA.album.s1 : DATA.album.s2;
+  arr[uploadSlot.idx] = { kind, src: url };
+  saveData();
+  uploadSlot = null; fileInput.value = "";
+  renderAlbum();
+};
+
+function renderAlbum() {
+  kicker.textContent = "АЛЬБОМ · СТОРОНА " + albumSide + " ИЗ 2";
+  reopenBtn.style.display = "none";
+  panel.classList.remove("hidden");
+  const arr = albumSide === 1 ? DATA.album.s1 : DATA.album.s2;
+
+  panel.innerHTML = `
+    <div class="lead">Двусторонний альбом</div>
+    <div class="heading">Сторона ${albumSide}</div>
+    <div class="side-switch">
+      <button class="btn sm ${albumSide === 1 ? "" : "ghost"}" id="sw-1">Сторона 1</button>
+      <button class="btn sm ${albumSide === 2 ? "" : "ghost"}" id="sw-2">Сторона 2</button>
+    </div>
+    <div class="album-grid">
+      ${arr.map((item, idx) => `
+        <div class="album-box">
+          ${item && item.kind === "image" ? `<img src="${item.src}" alt="">` : ""}
+          ${item && item.kind === "video" ? `<video src="${item.src}" controls playsinline></video>` : ""}
+          ${!item ? `<div class="desc" style="margin:0">Слот ${idx + 1} (фото / видео)</div>` : ""}
+          <div class="row-flex">
+            <button class="btn ghost sm" data-up="${idx}">📁 Файл</button>
+            <button class="btn ghost sm" data-url="${idx}">🔗 Ссылка</button>
           </div>
-        `;
+        </div>
+      `).join("")}
+    </div>
+  `;
+  hint.textContent = "переключай стороны и добавляй фото или видео";
+  document.getElementById("sw-1").onclick = () => { albumSide = 1; renderAlbum(); };
+  document.getElementById("sw-2").onclick = () => { albumSide = 2; renderAlbum(); };
+  panel.querySelectorAll("[data-up]").forEach(b => {
+    b.onclick = () => { uploadSlot = { side: albumSide, idx: Number(b.dataset.up) }; fileInput.click(); };
+  });
+  panel.querySelectorAll("[data-url]").forEach(b => {
+    b.onclick = () => {
+      const idx = Number(b.dataset.url);
+      const u = prompt("Ссылка на фото или видео:");
+      if (!u || !confirmTwice("Сохранить ссылку?", "Подтверждаешь?")) return;
+      const isVid = /\.(mp4|webm|mov)(\?|$)/i.test(u.trim());
+      const target = albumSide === 1 ? DATA.album.s1 : DATA.album.s2;
+      target[idx] = { kind: isVid ? "video" : "image", src: u.trim() };
+      saveData(); renderAlbum();
+    };
+  });
+}
+
+function renderHolidays() {
+  kicker.textContent = "ПРАЗДНИКИ И ПОЗДРАВЛЕНИЯ";
+  reopenBtn.style.display = "none";
+  panel.classList.remove("hidden");
+  const curYear = now.getFullYear();
+
+  panel.innerHTML = `
+    <div class="lead">Поздравления к датам</div>
+    <div class="heading">Праздники 🎉</div>
+    <div class="summary-box">
+      ${HOLIDAYS.map(h => {
+        let dt = new Date(curYear, h.m - 1, h.d);
+        if (dt < new Date(curYear, now.getMonth(), now.getDate())) dt = new Date(curYear + 1, h.m - 1, h.d);
+        const daysLeft = Math.ceil((dt - new Date(curYear, now.getMonth(), now.getDate())) / 86400000);
+        const bdayInfo = (h.m === 10 && h.d === 13) ? `<br><small>ДР по дате 13.10.2008 · исполнится ${dt.getFullYear() - OLESYA_BDAY.getFullYear()} лет</small>` : "";
+        return `<div class="summary-row"><b>${h.title}</b> — через ${daysLeft} дн. (${dt.toLocaleDateString("ru-RU")})<br>${h.msg}${bdayInfo}</div>`;
       }).join("")}
     </div>
   `;
-  hintEl.textContent = "в день праздника поздравление вылетает автоматически";
+  hint.textContent = "оповещение показывается автоматически в праздник и за 2 дня";
 }
 
-function renderWishlistView(customTitle, customSub) {
-  barWrap.style.display = "none";
-  closeBtn.style.display = "none";
+function renderWish() {
+  kicker.textContent = "СПИСОК ЖЕЛАНИЙ НА ПРАЗДНИКИ";
   reopenBtn.style.display = "none";
-  restartBtn.style.display = "none";
-  cardBox.className = "card";
-  countEl.textContent = "СПИСОК ЖЕЛАНИЙ НА ПРАЗДНИКИ";
-
-  cardInner.innerHTML = `
-    <div class="s">${customTitle || "Праздничный вишлист"}</div>
-    <div class="w">Список желаний 🎁</div>
-    <div class="sub-note">${customSub || "Что хочется на 14 февраля, день рождения 13 октября и другие праздники:"}</div>
-    <div class="form-box">
-      <div class="form-row">
-        <input id="wish-new-input" type="text" placeholder="Новое желание на праздник…">
-        <button class="action-btn" id="wish-add-btn">Добавить</button>
+  panel.classList.remove("hidden");
+  panel.innerHTML = `
+    <div class="lead">Праздничный список</div>
+    <div class="heading">Желания 🎁</div>
+    <div class="form-stack">
+      <div class="row-flex">
+        <input id="w-inp" type="text" placeholder="Что хочешь на праздник…">
+        <button class="btn sm" id="w-add">Добавить</button>
       </div>
     </div>
-    <div class="wishlist">
-      ${STATE.wishlist.map(item => `
-        <div class="wish-item ${item.done ? "done" : ""}">
-          <span data-toggle-wish="${item.id}" style="cursor:pointer;flex:1">${item.done ? "✔ " : "♡ "}${item.text}</span>
-          <button class="god-btn danger" data-del-wish="${item.id}">✕</button>
+    <div class="wish-list">
+      ${DATA.wishes.map(w => `
+        <div class="wish-row ${w.done ? "done" : ""}">
+          <span data-w-tog="${w.id}" style="cursor:pointer;flex:1">${w.done ? "✔ " : "♡ "}${w.text}</span>
+          <button class="btn ghost sm" data-w-del="${w.id}">✕</button>
         </div>
       `).join("")}
     </div>
   `;
-  hintEl.textContent = "нажми на желание, чтобы отметить выполненным";
-
-  document.getElementById("wish-add-btn").addEventListener("click", (ev) => {
-    ev.stopPropagation();
-    const inp = document.getElementById("wish-new-input");
+  hint.textContent = "нажми на пункт, чтобы отметить выполненным";
+  document.getElementById("w-add").onclick = () => {
+    const inp = document.getElementById("w-inp");
     const txt = inp.value.trim();
-    if (!txt) return;
-    if (!doubleConfirm(`Добавить желание «${txt}»?`, "Подтверждаешь?")) return;
-    STATE.wishlist.push({ id: Date.now(), text: txt, done: false });
-    persistState();
-    render();
+    if (!txt || !confirmTwice(`Добавить «${txt}»?`, "Подтверждаешь?")) return;
+    DATA.wishes.push({ id: Date.now(), text: txt, done: false });
+    saveData(); renderWish();
+  };
+  panel.querySelectorAll("[data-w-tog]").forEach(el => {
+    el.onclick = () => {
+      const id = Number(el.dataset.wTog);
+      const found = DATA.wishes.find(x => x.id === id);
+      if (found) { found.done = !found.done; saveData(); renderWish(); }
+    };
   });
-
-  cardInner.querySelectorAll("[data-toggle-wish]").forEach(el => {
-    el.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const id = Number(el.dataset.toggleWish);
-      const found = STATE.wishlist.find(x => x.id === id);
-      if (!found) return;
-      found.done = !found.done;
-      persistState();
-      render();
-    });
-  });
-
-  cardInner.querySelectorAll("[data-del-wish]").forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      if (isGodMode && !doubleConfirm("Удалить это желание?", "Точно удаляем?")) return;
-      const id = Number(btn.dataset.delWish);
-      STATE.wishlist = STATE.wishlist.filter(x => x.id !== id);
-      persistState();
-      render();
-    });
+  panel.querySelectorAll("[data-w-del]").forEach(btn => {
+    btn.onclick = () => {
+      if (godOn && !confirmTwice("Удалить желание?", "Точно?")) return;
+      const id = Number(btn.dataset.wDel);
+      DATA.wishes = DATA.wishes.filter(x => x.id !== id);
+      saveData(); renderWish();
+    };
   });
 }
 
-function renderHome() {
-  barWrap.style.display = "none";
-  closeBtn.style.display = "none";
-  reopenBtn.style.display = "none";
-  restartBtn.style.display = "none";
-  cardBox.className = "card";
-  countEl.textContent = "ГЛАВНЫЙ ЭКРАН";
-
-  cardInner.innerHTML = `
-    <div class="s">Для самой родной</div>
-    <div class="w">Олеси ♥</div>
-    <div class="sub-note">Выбирай, куда заглянем сегодня:</div>
-    <div class="hub-grid">
-      <button class="hub-big-btn" id="go-cards">
-        <span class="hub-big-icon">💌</span>
-        <span class="hub-big-title">Открытки</span>
-        <span class="hub-big-sub">1–12 мес, вопросы и свидания</span>
-      </button>
-      <button class="hub-big-btn" id="go-album">
-        <span class="hub-big-icon">🎞</span>
-        <span class="hub-big-title">Альбом</span>
-        <span class="hub-big-sub">2 стороны · фото и видео</span>
-      </button>
-      <button class="hub-big-btn" id="go-holidays">
-        <span class="hub-big-icon">🎉</span>
-        <span class="hub-big-title">Праздники</span>
-        <span class="hub-big-sub">14 фев, 13.10.2008 ДР и даты</span>
-      </button>
-      <button class="hub-big-btn" id="go-wish">
-        <span class="hub-big-icon">🎁</span>
-        <span class="hub-big-title">Желания</span>
-        <span class="hub-big-sub">Список на праздники</span>
-      </button>
-    </div>
-  `;
-  hintEl.textContent = "выбери раздел";
-
-  document.getElementById("go-cards").addEventListener("click", (ev) => { ev.stopPropagation(); setView("cards"); });
-  document.getElementById("go-album").addEventListener("click", (ev) => { ev.stopPropagation(); setView("album"); });
-  document.getElementById("go-holidays").addEventListener("click", (ev) => { ev.stopPropagation(); setView("holidays"); });
-  document.getElementById("go-wish").addEventListener("click", (ev) => { ev.stopPropagation(); setView("wishlist"); });
-}
-
-let pendingUploadTarget = null;
-filePicker.addEventListener("change", (ev) => {
-  const file = ev.target.files?.[0];
-  if (!file || !pendingUploadTarget) return;
-  if (!doubleConfirm("Добавить этот файл в альбом?", "Подтверждаешь загрузку?")) {
-    pendingUploadTarget = null; filePicker.value = ""; return;
-  }
-  const url = URL.createObjectURL(file);
-  const mediaType = file.type.startsWith("video/") ? "video" : "image";
-  STATE.album[pendingUploadTarget.side][pendingUploadTarget.idx] = { type: mediaType, src: url, label: file.name };
-  persistState();
-  pendingUploadTarget = null; filePicker.value = "";
-  renderAlbum();
-});
-
-function renderAlbum() {
-  barWrap.style.display = "none";
-  closeBtn.style.display = "none";
-  reopenBtn.style.display = "none";
-  restartBtn.style.display = "none";
-  cardBox.className = "card";
-  countEl.textContent = "АЛЬБОМ · СТОРОНА " + albumSide + " ИЗ 2";
-
-  const items = albumSide === 1 ? STATE.album.side1 : STATE.album.side2;
-  cardInner.innerHTML = `
-    <div class="s">Двусторонний альбом</div>
-    <div class="w">Сторона ${albumSide}</div>
-    <div class="album-sides">
-      <button class="action-btn ${albumSide === 1 ? "" : "sec"}" id="side-1-btn">Сторона 1</button>
-      <button class="action-btn ${albumSide === 2 ? "" : "sec"}" id="side-2-btn">Сторона 2</button>
-    </div>
-    <div class="media-grid">
-      ${items.map((it, idx) => `
-        <div class="media-slot">
-          ${it.type === "image" ? `<img src="${it.src}" alt="">` : ""}
-          ${it.type === "video" ? `<video src="${it.src}" controls playsinline></video>` : ""}
-          ${it.type === "placeholder" ? `<span>${it.label}</span>` : ""}
-          <div class="form-row" style="margin-top:6px">
-            <button class="god-btn" style="color:var(--ink);background:var(--card-bg)" data-upload="${idx}">📁 Файл</button>
-            <button class="god-btn" style="color:var(--ink);background:var(--card-bg)" data-link="${idx}">🔗 Ссылка</button>
-          </div>
-        </div>
-      `).join("")}
-    </div>
-  `;
-  hintEl.textContent = "можно добавлять фото или видео на обе стороны";
-
-  document.getElementById("side-1-btn").addEventListener("click", (ev) => { ev.stopPropagation(); albumSide = 1; renderAlbum(); });
-  document.getElementById("side-2-btn").addEventListener("click", (ev) => { ev.stopPropagation(); albumSide = 2; renderAlbum(); });
-  cardInner.querySelectorAll("[data-upload]").forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      pendingUploadTarget = { side: albumSide === 1 ? "side1" : "side2", idx: Number(btn.dataset.upload) };
-      filePicker.click();
-    });
-  });
-  cardInner.querySelectorAll("[data-link]").forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const idx = Number(btn.dataset.link);
-      const url = prompt("Вставь ссылку на фото или видео:");
-      if (!url) return;
-      if (!doubleConfirm("Сохранить эту ссылку в альбоме?", "Подтверждаешь?")) return;
-      const isVid = /\.(mp4|webm|mov)(\?|$)/i.test(url.trim());
-      STATE.album[albumSide === 1 ? "side1" : "side2"][idx] = { type: isVid ? "video" : "image", src: url.trim(), label: "Медиа" };
-      persistState();
-      renderAlbum();
-    });
-  });
-}
-
-function renderLockedMonth(m) {
-  const target = getMonthUnlockDate(m);
-  const t = calcDiff(new Date(), target);
-  const label = m === 12 ? "1 год" : (m + " месяца");
-  barWrap.style.display = "none";
-  closeBtn.style.display = "none";
-  reopenBtn.style.display = "none";
-  restartBtn.style.display = "none";
-  cardBox.className = "card";
-  countEl.textContent = (m === 12 ? "1 ГОД" : m + " МЕС") + " · ДО СЛЕД. ДАТЫ";
-
-  cardInner.innerHTML = `
-    <div class="s">Откроется ${target.toLocaleDateString("ru-RU")}</div>
-    <div class="w">🔒 Ждём дату</div>
-    <div class="sub-note">До открытия послания на ${label}:</div>
-    ${renderTimerBoxes(t)}
-  `;
-  hintEl.textContent = "счётчик до следующей даты";
-}
-
-function renderMonth1() {
-  barWrap.style.display = "block";
-  cardBox.className = "card";
-  closeBtn.style.display = "none";
-  reopenBtn.style.display = "none";
-  restartBtn.style.display = "none";
-
-  if (stepIndex === 0) {
-    countEl.textContent = "0 / 100 · С ПЕРВОЙ ВСТРЕЧИ";
-    barEl.style.width = "0%";
-    const since = calcDiff(START_DATE, new Date());
-    cardInner.innerHTML = `
-      <div class="s">Самой…</div>
-      <div class="w">Олесе ♥</div>
-      <div class="sub-note">Мы уже вместе:</div>
-      ${renderTimerBoxes(since)}
-      <button class="action-btn" style="margin-top:12px" id="start-1m">Открыть открытку</button>
-    `;
-    hintEl.textContent = "нажми, чтобы открыть";
-  } else if (stepIndex >= 1 && stepIndex <= DEFAULT_WORDS_1M.length) {
-    countEl.textContent = stepIndex + " / 100";
-    barEl.style.width = (stepIndex / DEFAULT_WORDS_1M.length * 100) + "%";
-    cardInner.innerHTML = `<div class="s">самой</div><div class="w">${DEFAULT_WORDS_1M[stepIndex - 1]}</div>`;
-    hintEl.textContent = "нажимай, чтобы листать дальше";
-  } else {
-    countEl.textContent = "101 / 101";
-    barEl.style.width = "100%";
-    restartBtn.style.display = "block";
-    closeBtn.style.display = "flex";
-    cardInner.innerHTML = `
-      <div class="s">И в сто первый раз…</div>
-      <div class="w">Спасибо, любимая, что ты у меня есть!</div>
-      <div class="sub-note">Мы с тобой всего 1 месяц, а чувства у меня к тебе каждый час становятся всё сильней и сильней! ♥</div>
-    `;
-    hintEl.textContent = "ты самое дорогое, что у меня есть";
-    if (cardClosed) { cardBox.classList.add("closed"); reopenBtn.style.display = "inline-block"; }
-  }
-}
-
-function buildTimeOptions(stepMin) {
-  let opts = "";
+function buildTimes(step) {
+  let s = "";
   for (let h = 0; h < 24; h++) {
-    for (let min = 0; min < 60; min += stepMin) {
-      const val = `${String(h).padStart(2, "0")}:${String(min).padStart(2, "0")}`;
-      opts += `<option value="${val}">${val}</option>`;
+    for (let m = 0; m < 60; m += step) {
+      const v = `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+      s += `<option value="${v}">${v}</option>`;
     }
   }
-  return opts;
+  return s;
 }
 
-function renderUnlockedMonth(m) {
-  if (m === 1) { renderMonth1(); return; }
-  const data = STATE.months[m];
-  const total = data.slides.length;
-  if (stepIndex >= total) stepIndex = total - 1;
-  if (stepIndex < 0) stepIndex = 0;
-  const sl = data.slides[stepIndex];
-  const isLast = stepIndex === total - 1;
+function renderCards() {
+  buildMonthsBar();
+  panel.classList.toggle("hidden", panelFolded);
+  reopenBtn.style.display = panelFolded ? "inline-block" : "none";
 
-  if (sl.type === "wishlist") {
-    renderWishlistView(sl.top, sl.sub);
-    barWrap.style.display = "block";
-    barEl.style.width = (((stepIndex + 1) / total) * 100) + "%";
+  if (!unlocked(curMonth)) {
+    progBar.style.width = "0%";
+    const uDate = getMonthUnlock(curMonth);
+    const lbl = curMonth === 12 ? "1 год" : (curMonth + " месяца");
+    kicker.textContent = (curMonth === 12 ? "1 ГОД" : curMonth + " МЕС") + " · ЗАКРЫТО";
+    panel.innerHTML = `
+      <div class="lead">Откроется ${uDate.toLocaleDateString("ru-RU")}</div>
+      <div class="heading">🔒 Ждём дату</div>
+      <div class="desc">До открытия послания на ${lbl}:</div>
+      ${timerHtml(diffParts(new Date(), uDate))}
+    `;
+    hint.textContent = "счётчик до следующей даты";
     return;
   }
 
-  barWrap.style.display = "block";
-  barEl.style.width = (((stepIndex + 1) / total) * 100) + "%";
-  countEl.textContent = data.title.toUpperCase() + " · " + (stepIndex + 1) + "/" + total;
-  cardBox.className = "card";
-  restartBtn.style.display = isLast ? "block" : "none";
-  closeBtn.style.display = isLast ? "flex" : "none";
-  reopenBtn.style.display = "none";
+  if (curMonth === 1) {
+    if (slideIdx === 0) {
+      kicker.textContent = "1 МЕСЯЦ · НАЧАЛО";
+      progBar.style.width = "0%";
+      panel.innerHTML = `
+        <div class="lead">Самой…</div>
+        <div class="heading">Олесе ♥</div>
+        <div class="desc">Мы уже вместе:</div>
+        ${timerHtml(diffParts(START_DATE, new Date()))}
+        <div class="sub-actions"><button class="btn" id="next-1m">Листать 100 причин →</button></div>
+      `;
+      hint.textContent = "нажми кнопку или по карточке";
+      document.getElementById("next-1m").onclick = () => { slideIdx = 1; render(); };
+    } else if (slideIdx <= WORDS_1M.length) {
+      kicker.textContent = "1 МЕСЯЦ · " + slideIdx + " / 100";
+      progBar.style.width = (slideIdx / WORDS_1M.length * 100) + "%";
+      panel.innerHTML = `<div class="lead">самой</div><div class="heading">${WORDS_1M[slideIdx - 1]}</div><div class="sub-actions"><button class="btn sm" id="step-fwd">Дальше →</button></div>`;
+      hint.textContent = "нажимай «Дальше» или по экрану";
+      document.getElementById("step-fwd").onclick = () => { slideIdx++; render(); };
+    } else {
+      kicker.textContent = "1 МЕСЯЦ · 101 / 101";
+      progBar.style.width = "100%";
+      panel.innerHTML = `
+        <div class="lead">И в сто первый раз…</div>
+        <div class="heading">Спасибо, любимая, что ты у меня есть!</div>
+        <div class="desc">Мы с тобой всего 1 месяц, а чувства у меня к тебе каждый час становятся всё сильней и сильней! ♥</div>
+        <div class="sub-actions">
+          <button class="btn ghost sm" id="fold-p">Свернуть</button>
+          <button class="btn sm" id="rep-1m">Сначала</button>
+        </div>
+      `;
+      hint.textContent = "ты самое дорогое, что у меня есть";
+      document.getElementById("fold-p").onclick = () => { panelFolded = true; render(); };
+      document.getElementById("rep-1m").onclick = () => { slideIdx = 0; render(); };
+    }
+    return;
+  }
 
-  const ce = isGodMode ? 'contenteditable="true"' : "";
+  const mObj = DATA.months[curMonth];
+  const slides = mObj.slides;
+  if (slideIdx >= slides.length) slideIdx = slides.length - 1;
+  if (slideIdx < 0) slideIdx = 0;
+  const sl = slides[slideIdx];
+  progBar.style.width = (((slideIdx + 1) / slides.length) * 100) + "%";
+  kicker.textContent = mObj.name.toUpperCase() + " · " + (slideIdx + 1) + "/" + slides.length;
 
-  if (sl.type === "since") {
-    const since = calcDiff(START_DATE, new Date());
-    cardInner.innerHTML = `<div class="s" data-field="top" ${ce}>${sl.top}</div><div class="w" data-field="main" ${ce}>${sl.main}</div><div class="sub-note" data-field="sub" ${ce}>${sl.sub}</div>${renderTimerBoxes(since)}`;
-  } else if (sl.type === "mood") {
-    const moods = [
-      { lbl: "😊 Радостная", reply: "Обожаю твою улыбку, родная!" },
-      { lbl: "😴 Устала", reply: "Отдыхай, бубочка, я рядом." },
-      { lbl: "🥺 Скучаю", reply: "Я тоже скучаю — жми «Я скучаю ♥» вверху!" },
-      { lbl: "🤗 Хочу обнимашек", reply: "Крепко обнимаю, бубик!" }
-    ];
-    cardInner.innerHTML = `
-      <div class="s" data-field="top" ${ce}>${sl.top}</div>
-      <div class="w" data-field="main" ${ce}>${sl.main}</div>
-      <div class="opt-list">${moods.map(md => `<button class="opt-btn" data-mood="${md.reply}">${md.lbl}</button>`).join("")}</div>
-      <div class="sub-note" id="mood-reply">${currentMoodReply || sl.sub}</div>
-    `;
-    cardInner.querySelectorAll("[data-mood]").forEach(b => {
-      b.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        cardInner.querySelectorAll("[data-mood]").forEach(x => x.classList.remove("selected"));
-        b.classList.add("selected");
-        currentMoodReply = b.dataset.mood;
-        document.getElementById("mood-reply").textContent = currentMoodReply;
-      });
-    });
-  } else if (sl.type === "quiz") {
-    const countQ = sl.countQ || 5;
-    const realIdx = ((sl.baseQ || 0) + quizOffset) % QUIZ_POOL.length;
-    const qObj = QUIZ_POOL[realIdx];
-    const key = m + "_" + realIdx;
-    const answered = STATE.quizAnswered[key];
+  const ce = godOn ? 'contenteditable="true"' : "";
+  let bodyHtml = "";
 
-    cardInner.innerHTML = `
-      <div class="s">${sl.top} · Вопрос ${quizOffset + 1} из ${countQ} (баллы: ${STATE.quizScore})</div>
-      <div class="w" style="font-size:clamp(18px,4.8vw,25px)">${qObj.q}</div>
-      <div class="opt-list">
-        ${qObj.options.map((opt, idx) => {
-          let cls = "opt-btn";
-          if (answered !== undefined) {
-            if (idx === qObj.correct) cls += " correct";
-            else if (idx === answered) cls += " wrong";
+  if (sl.kind === "since") {
+    bodyHtml = `<div class="lead" ${ce}>${sl.top}</div><div class="heading" ${ce}>${sl.title}</div><div class="desc" ${ce}>${sl.text}</div>${timerHtml(diffParts(START_DATE, new Date()))}`;
+  } else if (sl.kind === "quiz") {
+    const cnt = sl.countQ || 5;
+    const real = ((sl.baseQ || 0) + qOffset) % QUESTIONS.length;
+    const qItem = QUESTIONS[real];
+    const key = curMonth + "_" + real;
+    const picked = DATA.qDone[key];
+    bodyHtml = `
+      <div class="lead">${sl.top} · Вопрос ${qOffset + 1}/${cnt} · Баллы: ${DATA.qScore}</div>
+      <div class="heading" style="font-size:clamp(18px,4.6vw,24px)">${qItem.q}</div>
+      <div class="opts">
+        ${qItem.opts.map((o, i) => {
+          let c = "opt";
+          if (picked !== undefined) {
+            if (i === qItem.ok) c += " ok";
+            else if (i === picked) c += " bad";
           }
-          return `<button class="${cls}" data-qopt="${idx}">${opt}</button>`;
+          return `<button class="${c}" data-q="${i}">${o}</button>`;
         }).join("")}
       </div>
-      ${qObj.note && answered !== undefined ? `<div class="sub-note">${qObj.note}</div>` : ""}
-      <div class="form-row" style="margin-top:8px">
-        <button class="action-btn sec" id="q-prev">← Назад</button>
-        <button class="action-btn" id="q-next">Следующий →</button>
+      ${qItem.note && picked !== undefined ? `<div class="desc">${qItem.note}</div>` : ""}
+      <div class="sub-actions">
+        <button class="btn ghost sm" id="q-back">← Вопрос</button>
+        <button class="btn sm" id="q-fwd">Вопрос →</button>
       </div>
     `;
-    cardInner.querySelectorAll("[data-qopt]").forEach(btn => {
-      btn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        const chosen = Number(btn.dataset.qopt);
-        if (STATE.quizAnswered[key] === undefined) {
-          STATE.quizAnswered[key] = chosen;
-          if (chosen === qObj.correct) STATE.quizScore++;
-          persistState();
+  } else if (sl.kind === "moment") {
+    bodyHtml = `
+      <div class="lead" ${ce}>${sl.top}</div>
+      <div class="heading" ${ce}>${sl.title}</div>
+      <div class="box-note" ${ce}>${sl.note}</div>
+      <div class="desc">${godOn ? "В режиме бога можно задать фото момента через экспорт или слайд" : "Хронику всех моментов смотри в «Итогах»"}</div>
+    `;
+  } else if (sl.kind === "envelope") {
+    bodyHtml = `
+      <div class="lead" ${ce}>${sl.top}</div>
+      <div class="heading" ${ce}>${sl.title}</div>
+      <div class="sub-actions"><button class="btn" id="env-btn">${envOpened ? "Закрыть конверт" : "✉ Открыть секретный конверт"}</button></div>
+      ${envOpened ? `<div class="box-note" ${ce}>${sl.secret}</div>` : ""}
+    `;
+  } else if (sl.kind === "capsule") {
+    bodyHtml = `
+      <div class="lead" ${ce}>${sl.top}</div>
+      <div class="heading" ${ce}>${sl.title}</div>
+      <div class="desc" ${ce}>${sl.text}</div>
+      <div class="form-stack">
+        <textarea id="cap-txt" rows="3" placeholder="Напиши послание в будущее…">${DATA.capsule}</textarea>
+        <button class="btn" id="cap-save">Сохранить в капсулу</button>
+      </div>
+    `;
+  } else if (sl.kind === "coupon") {
+    const list = ["Массаж спины", "Вкусный ужин / вкусняшки", "Выбор фильма без споров", "Долгая прогулка вдвоём"];
+    bodyHtml = `
+      <div class="lead" ${ce}>${sl.top}</div>
+      <div class="heading" ${ce}>${sl.title}</div>
+      <div class="desc">${DATA.coupon ? "Выбран купон: <b>" + DATA.coupon + "</b>" : sl.text}</div>
+      <div class="opts">${list.map(x => `<button class="opt ${DATA.coupon === x ? "sel" : ""}" data-cp="${x}">🎟 ${x}</button>`).join("")}</div>
+    `;
+  } else if (sl.kind === "summary") {
+    const doneCnt = Object.keys(DATA.qDone).length;
+    const pct = Math.min(100, Math.round((doneCnt / QUESTIONS.length) * 100));
+    const momentsList = Object.entries(DATA.months)
+      .filter(([num]) => Number(num) <= curMonth)
+      .map(([num, md]) => `${num} мес: ${md.slides.find(s => s.kind === "moment")?.note || "—"}`)
+      .join("<br>");
+    bodyHtml = `
+      <div class="lead" ${ce}>${sl.top}</div>
+      <div class="heading" ${ce}>${sl.title}</div>
+      <div class="summary-box">
+        <div class="summary-row"><b>Вопросы:</b> пройдено ${pct}% · баллов ${DATA.qScore}</div>
+        <div class="summary-row"><b>Капсула времени:</b> ${DATA.capsule ? "«" + DATA.capsule + "»" : "пока пусто"}</div>
+        <div class="summary-row"><b>Купон:</b> ${DATA.coupon || "не выбран"}</div>
+        <div class="summary-row"><b>Свидание:</b> ${DATA.datePlan || "не назначено"}</div>
+        <div class="summary-row"><b>Моменты месяцев:</b><br>${momentsList}</div>
+      </div>
+    `;
+  } else if (sl.kind === "date") {
+    bodyHtml = `
+      <div class="lead" ${ce}>${sl.top}</div>
+      <div class="heading" ${ce}>${sl.title}</div>
+      <div class="desc" ${ce}>${sl.text}</div>
+      <div class="form-stack">
+        <div class="row-flex">
+          <select id="dt-day"><option>Понедельник</option><option>Вторник</option><option>Среда</option><option>Четверг</option><option>Пятница</option><option>Суббота</option><option>Воскресенье</option></select>
+          <select id="dt-step"><option value="5">Шаг 5 мин</option><option value="10">Шаг 10 мин</option></select>
+          <select id="dt-tm">${buildTimes(5)}</select>
+        </div>
+        <div class="row-flex">
+          <input id="dt-pl" type="text" placeholder="Место или гео">
+          <button class="btn ghost sm" type="button" id="dt-geo">📍 Гео</button>
+        </div>
+        <div class="row-flex">
+          <button class="btn" type="button" id="dt-ok">Назначить свидание ♥</button>
+          <button class="btn ghost" type="button" id="dt-alt">Предложить своё</button>
+        </div>
+      </div>
+      <div class="form-stack" id="dt-alt-box" style="display:${dateAltOpened ? "flex" : "none"}">
+        <div class="opts" style="margin-top:0">
+          <button class="opt alt-p" data-a="Смотреть кино">🎬 Смотреть кино</button>
+          <button class="opt alt-p" data-a="Обниматься на прогулке">🌿 Обниматься на прогулке</button>
+          <button class="opt alt-p" data-a="Поцелуй при луне">🌙 Поцелуй при луне</button>
+        </div>
+        <input id="dt-custom" type="text" placeholder="Свой вариант…">
+        <button class="btn" type="button" id="dt-send">Отправить в ТГ</button>
+      </div>
+    `;
+  }
+
+  const navButtons = `
+    <div class="sub-actions">
+      ${slideIdx > 0 ? `<button class="btn ghost sm" id="sl-prev">← Назад</button>` : ""}
+      ${slideIdx < slides.length - 1 ? `<button class="btn sm" id="sl-next">Далее →</button>` : `<button class="btn ghost sm" id="sl-fold">Свернуть</button>`}
+    </div>
+  `;
+
+  panel.innerHTML = bodyHtml + navButtons;
+  hint.textContent = godOn ? "режим бога: правь текст и жми «Сохранить»" : "листай слайды по кнопкам";
+
+  if (document.getElementById("sl-prev")) document.getElementById("sl-prev").onclick = () => { slideIdx--; envOpened = false; render(); };
+  if (document.getElementById("sl-next")) document.getElementById("sl-next").onclick = () => { slideIdx++; envOpened = false; render(); };
+  if (document.getElementById("sl-fold")) document.getElementById("sl-fold").onclick = () => { panelFolded = true; render(); };
+
+  if (sl.kind === "quiz") {
+    const cnt = sl.countQ || 5;
+    const real = ((sl.baseQ || 0) + qOffset) % QUESTIONS.length;
+    const qItem = QUESTIONS[real];
+    const key = curMonth + "_" + real;
+    panel.querySelectorAll("[data-q]").forEach(b => {
+      b.onclick = () => {
+        const idx = Number(b.dataset.q);
+        if (DATA.qDone[key] === undefined) {
+          DATA.qDone[key] = idx;
+          if (idx === qItem.ok) DATA.qScore++;
+          saveData();
         }
         render();
-      });
+      };
     });
-    document.getElementById("q-prev").addEventListener("click", (ev) => { ev.stopPropagation(); quizOffset = (quizOffset - 1 + countQ) % countQ; render(); });
-    document.getElementById("q-next").addEventListener("click", (ev) => { ev.stopPropagation(); quizOffset = (quizOffset + 1) % countQ; render(); });
-  } else if (sl.type === "moment") {
-    cardInner.innerHTML = `
-      <div class="s" data-field="top" ${ce}>${sl.top}</div>
-      <div class="w" data-field="main" ${ce}>${sl.main}</div>
-      <div class="sub-note" data-field="note" ${ce}>${sl.note || ""}</div>
-      <div class="media-slot" style="width:100%;max-width:300px;margin-top:10px" id="moment-slot">
-        ${sl.photo ? `<img src="${sl.photo}" alt="">` : `<span>📌 Момент месяца</span><span>${isGodMode ? "нажми, чтобы вставить фото" : "хроника месяца"}</span>`}
-      </div>
-    `;
-    if (isGodMode) {
-      document.getElementById("moment-slot").addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        const url = prompt("Ссылка на фото момента месяца:", sl.photo || "");
-        if (url === null || !doubleConfirm("Сохранить фото момента месяца?", "Подтверждаешь?")) return;
-        sl.photo = url.trim() || null;
-        persistState();
-        render();
-      });
-    }
-  } else if (sl.type === "envelope") {
-    cardInner.innerHTML = `
-      <div class="s" data-field="top" ${ce}>${sl.top}</div>
-      <div class="w" data-field="main" ${ce}>${sl.main}</div>
-      <div class="envelope-box">
-        <button class="action-btn" id="open-env-btn">${envelopeOpen ? "Скрыть конверт" : "✉ Раскрыть секретный конверт"}</button>
-        ${envelopeOpen ? `<div class="secret-note" data-field="secret" ${ce}>${sl.secret}</div>` : ""}
-      </div>
-    `;
-    document.getElementById("open-env-btn").addEventListener("click", (ev) => { ev.stopPropagation(); envelopeOpen = !envelopeOpen; render(); });
-  } else if (sl.type === "capsule") {
-    cardInner.innerHTML = `
-      <div class="s" data-field="top" ${ce}>${sl.top}</div>
-      <div class="w" data-field="main" ${ce}>${sl.main}</div>
-      <div class="sub-note" data-field="sub" ${ce}>${sl.sub}</div>
-      <div class="form-box">
-        <textarea id="capsule-input" rows="3" placeholder="Напиши послание в будущее…">${STATE.capsule || ""}</textarea>
-        <button class="action-btn" id="capsule-save">Сохранить в капсулу</button>
-      </div>
-    `;
-    document.getElementById("capsule-save").addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const val = document.getElementById("capsule-input").value.trim();
-      if (!val || !doubleConfirm("Сохранить текст в капсулу времени?", "Подтверждаешь?")) return;
-      STATE.capsule = val;
-      persistState();
-      alert("Сохранено ♥");
+    document.getElementById("q-back").onclick = () => { qOffset = (qOffset - 1 + cnt) % cnt; render(); };
+    document.getElementById("q-fwd").onclick = () => { qOffset = (qOffset + 1) % cnt; render(); };
+  } else if (sl.kind === "envelope") {
+    document.getElementById("env-btn").onclick = () => { envOpened = !envOpened; render(); };
+  } else if (sl.kind === "capsule") {
+    document.getElementById("cap-save").onclick = () => {
+      const v = document.getElementById("cap-txt").value.trim();
+      if (!v || !confirmTwice("Сохранить капсулу времени?", "Подтверждаешь?")) return;
+      DATA.capsule = v; saveData(); alert("Сохранено ♥");
+    };
+  } else if (sl.kind === "coupon") {
+    panel.querySelectorAll("[data-cp]").forEach(b => {
+      b.onclick = () => {
+        const val = b.dataset.cp;
+        if (!confirmTwice(`Выбрать купон «${val}»?`, "Подтверждаешь?")) return;
+        DATA.coupon = val; saveData(); render();
+      };
     });
-  } else if (sl.type === "coupon") {
-    const coupons = ["Массаж спины", "Вкусный ужин / вкусняшки", "Выбор фильма без споров", "Долгая прогулка вдвоём"];
-    cardInner.innerHTML = `
-      <div class="s" data-field="top" ${ce}>${sl.top}</div>
-      <div class="w" data-field="main" ${ce}>${sl.main}</div>
-      <div class="sub-note">${STATE.couponUsed ? "Выбран купон: " + STATE.couponUsed : sl.sub}</div>
-      <div class="opt-list">${coupons.map(cp => `<button class="opt-btn ${STATE.couponUsed === cp ? "selected" : ""}" data-cp="${cp}">🎟 ${cp}</button>`).join("")}</div>
-    `;
-    cardInner.querySelectorAll("[data-cp]").forEach(btn => {
-      btn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        const chosen = btn.dataset.cp;
-        if (!doubleConfirm(`Выбрать купон «${chosen}»?`, "Подтверждаешь?")) return;
-        STATE.couponUsed = chosen;
-        persistState();
-        render();
-      });
-    });
-  } else if (sl.type === "summary") {
-    const answeredCount = Object.keys(STATE.quizAnswered).length;
-    const pct = Math.min(100, Math.round((answeredCount / QUIZ_POOL.length) * 100));
-    const momentsChronicle = Object.entries(STATE.months)
-      .filter(([num]) => Number(num) <= m)
-      .map(([num, md]) => `${num} мес: ${md.slides.find(x => x.type === "moment")?.note || "—"}`);
-
-    cardInner.innerHTML = `
-      <div class="s" data-field="top" ${ce}>${sl.top}</div>
-      <div class="w" data-field="main" ${ce}>${sl.main}</div>
-      <div class="summary-list">
-        <div class="summary-item"><b>Вопросы:</b> пройдено ${pct}% (баллов: ${STATE.quizScore})</div>
-        <div class="summary-item"><b>Капсула времени:</b> ${STATE.capsule ? "«" + STATE.capsule + "»" : "пока пусто"}</div>
-        <div class="summary-item"><b>Купон:</b> ${STATE.couponUsed || "ещё не выбран"}</div>
-        <div class="summary-item"><b>Желаний в списке:</b> ${STATE.wishlist.length}</div>
-        <div class="summary-item"><b>Свидание:</b> ${STATE.lastDatePlan || "ещё не назначено"}</div>
-        <div class="summary-item"><b>Хроника моментов:</b><br>${momentsChronicle.join("<br>")}</div>
-      </div>
-    `;
-  } else if (sl.type === "date") {
-    cardInner.innerHTML = `
-      <div class="s" data-field="top" ${ce}>${sl.top}</div>
-      <div class="w" data-field="main" ${ce}>${sl.main}</div>
-      <div class="sub-note" data-field="sub" ${ce}>${sl.sub}</div>
-      <div class="form-box">
-        <div class="form-row">
-          <select id="d-day">
-            <option>Понедельник</option><option>Вторник</option><option>Среда</option>
-            <option>Четверг</option><option>Пятница</option><option>Суббота</option><option>Воскресенье</option>
-          </select>
-          <select id="d-step"><option value="5">Шаг 5 мин</option><option value="10">Шаг 10 мин</option></select>
-          <select id="d-time">${buildTimeOptions(5)}</select>
-        </div>
-        <div class="form-row">
-          <input id="d-place" type="text" placeholder="Место (текст или гео)">
-          <button class="action-btn sec" type="button" id="d-geo">📍 Гео</button>
-        </div>
-        <div class="form-row">
-          <button class="action-btn" type="button" id="d-accept">Назначить свидание ♥</button>
-          <button class="action-btn sec" type="button" id="d-decline">Отказаться и предложить своё</button>
-        </div>
-      </div>
-      <div class="form-box" id="date-alt-form" style="display:${dateProposalOpen ? "flex" : "none"}">
-        <div class="opt-list" style="margin-top:0">
-          <button class="opt-btn alt-choice" data-alt="Смотреть кино">🎬 Смотреть кино</button>
-          <button class="opt-btn alt-choice" data-alt="Обниматься на прогулке">🌿 Обниматься на прогулке</button>
-          <button class="opt-btn alt-choice" data-alt="Поцелуй при луне">🌙 Поцелуй при луне</button>
-        </div>
-        <input id="d-custom-alt" type="text" placeholder="Или свой вариант…">
-        <button class="action-btn" type="button" id="d-send-alt">Отправить предложение в ТГ</button>
-      </div>
-    `;
-    const stepSel = document.getElementById("d-step");
-    const timeSel = document.getElementById("d-time");
-    stepSel.addEventListener("change", (ev) => { ev.stopPropagation(); timeSel.innerHTML = buildTimeOptions(Number(stepSel.value)); });
-    document.getElementById("d-geo").addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const placeInput = document.getElementById("d-place");
-      if (!navigator.geolocation) { placeInput.value = "Гео недоступно"; return; }
+  } else if (sl.kind === "date") {
+    const st = document.getElementById("dt-step");
+    const tm = document.getElementById("dt-tm");
+    st.onchange = () => { tm.innerHTML = buildTimes(Number(st.value)); };
+    document.getElementById("dt-geo").onclick = () => {
+      const inp = document.getElementById("dt-pl");
+      if (!navigator.geolocation) { inp.value = "Гео недоступно"; return; }
       navigator.geolocation.getCurrentPosition(
-        (pos) => { placeInput.value = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`; },
-        () => { placeInput.value = "Гео не получено"; }
+        p => inp.value = `https://maps.google.com/?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`,
+        () => inp.value = "Гео не получено"
       );
+    };
+    document.getElementById("dt-ok").onclick = () => {
+      const d = document.getElementById("dt-day").value;
+      const t = document.getElementById("dt-tm").value;
+      const p = document.getElementById("dt-pl").value.trim() || "где скажешь";
+      if (!confirmTwice(`Свидание: ${d} в ${t}, ${p}?`, "Отправляем в ТГ?")) return;
+      DATA.datePlan = `${d} в ${t} (${p})`; saveData();
+      window.open(`${TG_LINK}?text=${encodeURIComponent("Свидание! " + DATA.datePlan + " ♥")}`, "_blank", "noopener");
+    };
+    document.getElementById("dt-alt").onclick = () => {
+      dateAltOpened = !dateAltOpened;
+      document.getElementById("dt-alt-box").style.display = dateAltOpened ? "flex" : "none";
+    };
+    let chosenA = "";
+    panel.querySelectorAll(".alt-p").forEach(b => {
+      b.onclick = () => {
+        panel.querySelectorAll(".alt-p").forEach(x => x.classList.remove("sel"));
+        b.classList.add("sel");
+        chosenA = b.dataset.a;
+        document.getElementById("dt-custom").value = chosenA;
+      };
     });
-    document.getElementById("d-accept").addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const day = document.getElementById("d-day").value;
-      const tm = document.getElementById("d-time").value;
-      const pl = document.getElementById("d-place").value.trim() || "где скажешь";
-      if (!doubleConfirm(`Свидание: ${day} в ${tm}, место: ${pl}?`, "Отправляем в ТГ?")) return;
-      STATE.lastDatePlan = `${day} в ${tm} (${pl})`;
-      persistState();
-      window.open(`${TG_URL}?text=${encodeURIComponent("Свидание! " + STATE.lastDatePlan + " ♥")}`, "_blank", "noopener");
-    });
-    document.getElementById("d-decline").addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      dateProposalOpen = !dateProposalOpen;
-      document.getElementById("date-alt-form").style.display = dateProposalOpen ? "flex" : "none";
-    });
-    let pickedAlt = "";
-    cardInner.querySelectorAll(".alt-choice").forEach(b => {
-      b.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        cardInner.querySelectorAll(".alt-choice").forEach(x => x.classList.remove("selected"));
-        b.classList.add("selected");
-        pickedAlt = b.dataset.alt;
-        document.getElementById("d-custom-alt").value = pickedAlt;
-      });
-    });
-    document.getElementById("d-send-alt").addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const finalAlt = document.getElementById("d-custom-alt").value.trim() || pickedAlt;
-      if (!finalAlt || !doubleConfirm(`Предложить «${finalAlt}»?`, "Отправляем в ТГ?")) return;
-      STATE.lastDatePlan = "Предложено: " + finalAlt;
-      persistState();
-      window.open(`${TG_URL}?text=${encodeURIComponent("Предлагаю своё: " + finalAlt + " ♥")}`, "_blank", "noopener");
-    });
+    document.getElementById("dt-send").onclick = () => {
+      const a = document.getElementById("dt-custom").value.trim() || chosenA;
+      if (!a || !confirmTwice(`Предложить «${a}»?`, "Отправляем в ТГ?")) return;
+      DATA.datePlan = "Предложено: " + a; saveData();
+      window.open(`${TG_LINK}?text=${encodeURIComponent("Предлагаю своё: " + a + " ♥")}`, "_blank", "noopener");
+    };
   }
 
-  if (isGodMode) {
-    cardInner.querySelectorAll("[data-field]").forEach(el => {
-      el.addEventListener("blur", () => { sl[el.dataset.field] = el.innerText.trim(); persistState(); });
+  if (godOn) {
+    panel.querySelectorAll("[contenteditable='true']").forEach(el => {
+      el.onblur = () => {
+        if (sl.kind === "moment") sl.note = el.innerText.trim();
+        else if (sl.kind === "envelope") sl.secret = el.innerText.trim();
+        else sl.text = el.innerText.trim();
+        saveData();
+      };
     });
   }
-
-  hintEl.textContent = isGodMode ? "режим бога: правь текст, таскай элементы" : (isLast ? "можно свернуть карточку кнопкой ✕" : "нажимай, чтобы листать дальше");
-  if (isLast && cardClosed) { cardBox.classList.add("closed"); reopenBtn.style.display = "inline-block"; }
 }
 
 function render() {
-  if (timerInterval) clearInterval(timerInterval);
-  document.body.classList.toggle("god-mode", isGodMode);
-  godToggle.textContent = isGodMode ? "режим бога 👑" : "режим бога 🔒";
-  godToggle.classList.toggle("active", isGodMode);
-  applyPositions();
+  clearInterval(timerId);
+  document.body.classList.toggle("god-mode", godOn);
+  const gBtn = document.getElementById("btn-god");
+  gBtn.textContent = godOn ? "режим бога 👑" : "режим бога 🔒";
+  gBtn.classList.toggle("active", godOn);
 
-  if (viewMode === "home") { renderHome(); return; }
-  if (viewMode === "album") { renderAlbum(); return; }
-  if (viewMode === "holidays") { renderHolidaysView(); return; }
-  if (viewMode === "wishlist") { renderWishlistView(); return; }
+  if (screen === "home") { renderHome(); return; }
+  if (screen === "album") { renderAlbum(); return; }
+  if (screen === "holidays") { renderHolidays(); return; }
+  if (screen === "wish") { renderWish(); return; }
 
-  if (isMonthUnlocked(activeMonth)) {
-    renderUnlockedMonth(activeMonth);
-    if (activeMonth === 1 && stepIndex === 0) {
-      timerInterval = setInterval(renderMonth1, 1000);
-    } else if (activeMonth > 1 && STATE.months[activeMonth]?.slides[stepIndex]?.type === "since") {
-      timerInterval = setInterval(() => renderUnlockedMonth(activeMonth), 1000);
-    }
-  } else {
-    renderLockedMonth(activeMonth);
-    timerInterval = setInterval(() => renderLockedMonth(activeMonth), 1000);
+  renderCards();
+  if (!unlocked(curMonth)) {
+    timerId = setInterval(renderCards, 1000);
+  } else if (curMonth === 1 && slideIdx === 0) {
+    timerId = setInterval(renderCards, 1000);
+  } else if (curMonth > 1 && DATA.months[curMonth]?.slides[slideIdx]?.kind === "since") {
+    timerId = setInterval(renderCards, 1000);
   }
 }
 
-godToggle.addEventListener("click", (e) => {
-  e.stopPropagation();
-  if (isGodMode) {
-    if (!doubleConfirm("Выйти из режима бога?", "Подтверждаешь выход?")) return;
-    isGodMode = false;
-    if (!isMonthUnlocked(activeMonth)) activeMonth = 1;
-    stepIndex = 0;
-    buildTabs();
-    render();
-    return;
-  }
-  const entered = prompt("Пароль для режима бога:");
-  if (entered === MASTER_PASS) {
-    isGodMode = true;
-    buildTabs();
-    render();
-  } else if (entered !== null) {
-    alert("Неверный пароль");
-  }
-});
+reopenBtn.onclick = () => { panelFolded = false; render(); };
 
-document.getElementById("gp-save").addEventListener("click", () => {
-  if (!doubleConfirm("Сохранить все изменения?", "Записываем?")) return;
-  persistState(); alert("Сохранено!");
-});
-document.getElementById("gp-add-slide").addEventListener("click", () => {
-  if (viewMode !== "cards" || activeMonth === 1) { alert("Открой любой месяц со 2-го по 12-й."); return; }
-  if (!doubleConfirm("Добавить новый слайд?", "Создаём слайд в этом месяце?")) return;
-  STATE.months[activeMonth].slides.push({ type: "moment", top: "Новый момент", main: "Особенный кадр", note: "Тёплый момент вместе ♥", photo: null });
-  stepIndex = STATE.months[activeMonth].slides.length - 1;
-  persistState(); render();
-});
-document.getElementById("gp-del-slide").addEventListener("click", () => {
-  if (viewMode !== "cards" || activeMonth === 1) return;
-  if (STATE.months[activeMonth].slides.length <= 1) { alert("Нельзя удалить последний слайд."); return; }
-  if (!doubleConfirm("Удалить текущий слайд?", "Точно удалить слайд?")) return;
-  STATE.months[activeMonth].slides.splice(stepIndex, 1);
-  stepIndex = Math.max(0, stepIndex - 1);
-  persistState(); render();
-});
-document.getElementById("gp-add-chip").addEventListener("click", () => {
-  const txt = prompt("Новый момент / заметка для хроники:");
-  if (!txt || !doubleConfirm("Сохранить момент «" + txt + "»?", "Подтверждаешь?")) return;
-  if (activeMonth > 1) {
-    const mom = STATE.months[activeMonth].slides.find(s => s.type === "moment");
-    if (mom) mom.note = txt.trim();
+document.getElementById("btn-god").onclick = () => {
+  if (godOn) {
+    if (!confirmTwice("Выйти из режима бога?", "Подтверждаешь?")) return;
+    godOn = false;
+    if (!unlocked(curMonth)) curMonth = 1;
+    slideIdx = 0;
+    render(); return;
   }
-  persistState(); render();
-});
-document.getElementById("gp-export").addEventListener("click", () => {
-  const json = JSON.stringify(STATE, null, 2);
-  navigator.clipboard?.writeText(json).then(() => alert("JSON скопирован!"), () => prompt("Скопируй вручную:", json));
-});
-document.getElementById("gp-reset-pos").addEventListener("click", () => {
-  if (!doubleConfirm("Сбросить позиции всех перетащенных элементов?", "Вернуть всё на место?")) return;
-  STATE.positions = {}; persistState(); applyPositions();
-});
+  const p = prompt("Пароль:");
+  if (p === GOD_PASS) { godOn = true; render(); }
+  else if (p !== null) alert("Неверный пароль");
+};
 
-closeBtn.addEventListener("click", (e) => { e.stopPropagation(); cardClosed = true; cardBox.classList.add("closed"); reopenBtn.style.display = "inline-block"; });
-reopenBtn.addEventListener("click", (e) => { e.stopPropagation(); cardClosed = false; cardBox.classList.remove("closed"); reopenBtn.style.display = "none"; });
-restartBtn.addEventListener("click", (e) => { e.stopPropagation(); stepIndex = 0; quizOffset = 0; envelopeOpen = false; cardClosed = false; dateProposalOpen = false; render(); });
+document.getElementById("gb-save").onclick = () => {
+  if (!confirmTwice("Сохранить изменения?", "Записываем?")) return;
+  saveData(); alert("Сохранено!");
+};
+document.getElementById("gb-add-moment").onclick = () => {
+  if (screen !== "cards" || curMonth === 1) { alert("Открой 2–12 мес."); return; }
+  const txt = prompt("Новый момент месяца:");
+  if (!txt || !confirmTwice(`Сохранить «${txt}»?`, "Подтверждаешь?")) return;
+  const mSlide = DATA.months[curMonth].slides.find(s => s.kind === "moment");
+  if (mSlide) mSlide.note = txt.trim();
+  saveData(); render();
+};
+document.getElementById("gb-add-slide").onclick = () => {
+  if (screen !== "cards" || curMonth === 1) { alert("Открой 2–12 мес."); return; }
+  if (!confirmTwice("Добавить слайд?", "Создаём?")) return;
+  DATA.months[curMonth].slides.push({ kind: "moment", top: "Доп. момент", title: "Особенный момент", note: "Тёплый момент вместе ♥", photo: null });
+  slideIdx = DATA.months[curMonth].slides.length - 1;
+  saveData(); render();
+};
+document.getElementById("gb-del-slide").onclick = () => {
+  if (screen !== "cards" || curMonth === 1) return;
+  if (DATA.months[curMonth].slides.length <= 1) return;
+  if (!confirmTwice("Удалить слайд?", "Точно?")) return;
+  DATA.months[curMonth].slides.splice(slideIdx, 1);
+  slideIdx = Math.max(0, slideIdx - 1);
+  saveData(); render();
+};
+document.getElementById("gb-export").onclick = () => {
+  const j = JSON.stringify(DATA, null, 2);
+  navigator.clipboard?.writeText(j).then(() => alert("JSON скопирован!"), () => prompt("Скопируй:", j));
+};
 
-document.body.addEventListener("click", (e) => {
-  if (isGodMode || viewMode !== "cards") return;
-  if (e.target.closest("button, a, input, select, textarea, .tabs-wrap, .god-panel, .miss-box, .holiday-banner")) return;
-  if (!isMonthUnlocked(activeMonth)) return;
-  if (activeMonth === 1) {
-    if (stepIndex < DEFAULT_WORDS_1M.length + 1) { stepIndex++; render(); }
-  } else {
-    const total = STATE.months[activeMonth].slides.length;
-    if (stepIndex < total - 1) { stepIndex++; envelopeOpen = false; render(); }
-  }
-});
-
-buildTabs();
 render();
 </script>
 </body>
